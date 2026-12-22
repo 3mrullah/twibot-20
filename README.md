@@ -1,8 +1,5 @@
 # Early Feature Fusion and Feature-Group Ablation for Bot Detection under Account-Creation-Cohort Shift on TwiBot-20
 
-Code and experiment outputs of the paper by Esraa Ahmed Ferwana and Emrullah Sonuç
-(Department of Computer Engineering, Karabük University).
-
 Feature-group ablations decide which inputs a bot detector should use, yet they are almost always measured
 under random splits. This study measures how their conclusions carry over to later-created accounts, using
 all 11,746 tweet-bearing labelled accounts of TwiBot-20.
