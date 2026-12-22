@@ -149,3 +149,8 @@ If you use this code, please cite the paper; the journal reference will be added
 
 Please also cite the dataset: S. Feng, H. Wan, N. Wang, J. Li, M. Luo, "TwiBot-20: A Comprehensive Twitter Bot
 Detection Benchmark", CIKM 2021.
+
+## License
+
+Released under the [MIT License](LICENSE). The license does not cover the TwiBot-20 dataset, which is subject to
+the terms of its authors.
