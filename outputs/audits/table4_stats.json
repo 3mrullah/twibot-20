@@ -1,0 +1,283 @@
+{
+  "pooled": {
+    "n_accounts": 11826,
+    "bots": 6589,
+    "humans": 5237,
+    "tweetless": 80,
+    "tweetless_bots": 28,
+    "tweetless_humans": 52,
+    "kept": 11746,
+    "kept_bots": 6561,
+    "kept_humans": 5185,
+    "bot_share_all": 0.5571621850160663,
+    "bot_share_kept": 0.5585731312787332,
+    "tweets_total": 1999788,
+    "tweets_per_user_min": 1,
+    "tweets_per_user_max": 201,
+    "tweets_per_user_mean": 170.25268176400476,
+    "tweets_per_user_median": 200.0,
+    "created_min": "2006-03-21 20:50:14+00:00",
+    "created_max": "2020-09-04 07:55:38+00:00"
+  },
+  "per_file": {
+    "train": {
+      "n_accounts": 8278,
+      "bots": 4646,
+      "humans": 3632,
+      "tweetless": 55,
+      "tweetless_bots": 15,
+      "tweetless_humans": 40,
+      "kept": 8223,
+      "kept_bots": 4631,
+      "kept_humans": 3592,
+      "bot_share_all": 0.5612466779415318,
+      "bot_share_kept": 0.5631764562811626,
+      "tweets_total": 1398410,
+      "tweets_per_user_min": 1,
+      "tweets_per_user_max": 201,
+      "tweets_per_user_mean": 170.06080505898092,
+      "tweets_per_user_median": 200.0,
+      "created_min": "2006-03-21 20:50:14+00:00",
+      "created_max": "2020-09-04 07:55:38+00:00"
+    },
+    "dev": {
+      "n_accounts": 2365,
+      "bots": 1303,
+      "humans": 1062,
+      "tweetless": 15,
+      "tweetless_bots": 7,
+      "tweetless_humans": 8,
+      "kept": 2350,
+      "kept_bots": 1296,
+      "kept_humans": 1054,
+      "bot_share_all": 0.5509513742071882,
+      "bot_share_kept": 0.5514893617021277,
+      "tweets_total": 401525,
+      "tweets_per_user_min": 1,
+      "tweets_per_user_max": 200,
+      "tweets_per_user_mean": 170.86170212765958,
+      "tweets_per_user_median": 200.0,
+      "created_min": "2006-07-29 09:04:30+00:00",
+      "created_max": "2020-09-03 06:22:19+00:00"
+    },
+    "test": {
+      "n_accounts": 1183,
+      "bots": 640,
+      "humans": 543,
+      "tweetless": 10,
+      "tweetless_bots": 6,
+      "tweetless_humans": 4,
+      "kept": 1173,
+      "kept_bots": 634,
+      "kept_humans": 539,
+      "bot_share_all": 0.5409974640743872,
+      "bot_share_kept": 0.5404944586530265,
+      "tweets_total": 199853,
+      "tweets_per_user_min": 1,
+      "tweets_per_user_max": 200,
+      "tweets_per_user_mean": 170.37766410912192,
+      "tweets_per_user_median": 200.0,
+      "created_min": "2007-01-24 04:19:24+00:00",
+      "created_max": "2020-09-03 16:36:39+00:00"
+    }
+  },
+  "newest_pooled_quintile_share": {
+    "train": 0.20272406664234463,
+    "dev": 0.19404255319148936,
+    "test": 0.19352088661551578
+  },
+  "created_at_ties_total": 2,
+  "random_runs": {
+    "random_0": {
+      "train": {
+        "n": 9396,
+        "bots": 5248,
+        "humans": 4148
+      },
+      "test": {
+        "n": 2350,
+        "bots": 1313,
+        "humans": 1037
+      }
+    },
+    "random_1": {
+      "train": {
+        "n": 9396,
+        "bots": 5248,
+        "humans": 4148
+      },
+      "test": {
+        "n": 2350,
+        "bots": 1313,
+        "humans": 1037
+      }
+    },
+    "random_2": {
+      "train": {
+        "n": 9396,
+        "bots": 5248,
+        "humans": 4148
+      },
+      "test": {
+        "n": 2350,
+        "bots": 1313,
+        "humans": 1037
+      }
+    },
+    "random_3": {
+      "train": {
+        "n": 9396,
+        "bots": 5248,
+        "humans": 4148
+      },
+      "test": {
+        "n": 2350,
+        "bots": 1313,
+        "humans": 1037
+      }
+    },
+    "random_4": {
+      "train": {
+        "n": 9396,
+        "bots": 5248,
+        "humans": 4148
+      },
+      "test": {
+        "n": 2350,
+        "bots": 1313,
+        "humans": 1037
+      }
+    }
+  },
+  "chrono": {
+    "train": {
+      "n": 9396,
+      "bots": 4975,
+      "humans": 4421,
+      "bot_share": 0.5294806300553427,
+      "created_min": "2006-03-21 20:50:14+00:00",
+      "created_max": "2017-11-02 20:19:00+00:00"
+    },
+    "test": {
+      "n": 2350,
+      "bots": 1586,
+      "humans": 764,
+      "bot_share": 0.6748936170212766,
+      "created_min": "2017-11-03 01:34:00+00:00",
+      "created_max": "2020-09-04 07:55:38+00:00"
+    }
+  },
+  "chrono_tie_moved": 0,
+  "rolling": {
+    "rolling_1": {
+      "train": {
+        "n": 7047,
+        "bots": 3375,
+        "humans": 3672,
+        "created_min": "2006-03-21 20:50:14+00:00",
+        "created_max": "2014-03-03 04:14:53+00:00"
+      },
+      "test": {
+        "n": 1175,
+        "bots": 764,
+        "humans": 411,
+        "created_min": "2014-03-03 09:46:56+00:00",
+        "created_max": "2015-12-13 23:41:56+00:00"
+      },
+      "tie_moved": 0
+    },
+    "rolling_2": {
+      "train": {
+        "n": 8222,
+        "bots": 4139,
+        "humans": 4083,
+        "created_min": "2006-03-21 20:50:14+00:00",
+        "created_max": "2015-12-13 23:41:56+00:00"
+      },
+      "test": {
+        "n": 1174,
+        "bots": 836,
+        "humans": 338,
+        "created_min": "2015-12-14 03:05:29+00:00",
+        "created_max": "2017-11-02 20:19:00+00:00"
+      },
+      "tie_moved": 0
+    },
+    "rolling_3": {
+      "train": {
+        "n": 9396,
+        "bots": 4975,
+        "humans": 4421,
+        "created_min": "2006-03-21 20:50:14+00:00",
+        "created_max": "2017-11-02 20:19:00+00:00"
+      },
+      "test": {
+        "n": 1175,
+        "bots": 814,
+        "humans": 361,
+        "created_min": "2017-11-03 01:34:00+00:00",
+        "created_max": "2019-08-30 12:35:56+00:00"
+      },
+      "tie_moved": 0
+    },
+    "rolling_4": {
+      "train": {
+        "n": 10571,
+        "bots": 5789,
+        "humans": 4782,
+        "created_min": "2006-03-21 20:50:14+00:00",
+        "created_max": "2019-08-30 12:35:56+00:00"
+      },
+      "test": {
+        "n": 1175,
+        "bots": 772,
+        "humans": 403,
+        "created_min": "2019-08-31 18:16:42+00:00",
+        "created_max": "2020-09-04 07:55:38+00:00"
+      },
+      "tie_moved": 0
+    }
+  },
+  "official": {
+    "official": {
+      "train": {
+        "n": 8223,
+        "bots": 4631,
+        "humans": 3592,
+        "bot_share": 0.5631764562811626,
+        "created_min": "2006-03-21 20:50:14+00:00",
+        "created_max": "2020-09-04 07:55:38+00:00"
+      },
+      "dev": {
+        "n": 2350,
+        "bots": 1296,
+        "humans": 1054,
+        "bot_share": 0.5514893617021277,
+        "created_min": "2006-07-29 09:04:30+00:00",
+        "created_max": "2020-09-03 06:22:19+00:00"
+      },
+      "test": {
+        "n": 1173,
+        "bots": 634,
+        "humans": 539,
+        "bot_share": 0.5404944586530265,
+        "created_min": "2007-01-24 04:19:24+00:00",
+        "created_max": "2020-09-03 16:36:39+00:00"
+      }
+    }
+  },
+  "prevalence_matched": {
+    "test_humans": 764,
+    "sampled_bots": 860,
+    "rule": "round(test humans x train bots / train humans)",
+    "matched_bot_share": 0.5295566502463054,
+    "train_bot_share": 0.5294806300553427
+  },
+  "dims": {
+    "text": 768,
+    "ner": 5,
+    "metadata": 6,
+    "activity": 2,
+    "full_F13": 781
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "compared_rows": 250,
+  "max_abs_difference": 0.0,
+  "note": "per-classifier Macro-F1 overstatement and interval vs round-1 overstatement.csv"
+}

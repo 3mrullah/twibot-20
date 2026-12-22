@@ -1,0 +1,9 @@
+{
+  "failed_programmatic_check": [],
+  "deliberately_not_transcribed": [
+    "TwiBot-22 arXiv v6 Table 8 F1 values of graph-using methods (FG/FTG rows): value lines vertically offset from method names and differently merged by two extractors -> row assignment ambiguous",
+    "MCC is not reported in the TwiBot-22 paper; Macro-F1 is reported by neither source",
+    "CIKM 2021 publisher version of the TwiBot-20 paper (dl.acm.org HTTP 403); arXiv v4 used instead",
+    "Results reported in individual method papers (e.g. BotRGCN, RGT, SATAR original papers) were not read and are not used"
+  ]
+}

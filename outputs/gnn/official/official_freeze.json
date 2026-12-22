@@ -1,0 +1,32 @@
+{
+  "written_utc": "2026-12-01T07:35:29.116000+00:00",
+  "design_sha256": "30b2ee60e9f22a569e9263b615dd6deecb89e0665a4a75cd55fe435cd8069f7d",
+  "note": "official-test predictions written without labels; labels are requested once afterwards through data_io.official_test_labels",
+  "files": {
+    "DEG_XGB__run0.npz": "58689bf7321f29ea2d7996c78c4ae29486fcdeb71e6f3d1725279f3f3a2660ab",
+    "DEG_XGB__run1.npz": "c3e48f3bf4358d481f6a1c57a562dce1b3aaf1f5e3ddc43be9c161acfb8ec815",
+    "DEG_XGB__run2.npz": "a3475b391a33d77d58eb931b32dda23ef69fdc51e0da6881e16ecd317c97cd6a",
+    "DEG_XGB__run3.npz": "462f75ce54a1f8e05299399bab17546f011a9e2ed06fc2aa17681ec0b54e936c",
+    "DEG_XGB__run4.npz": "54d806b39a9077008c662744093b24e68c9eeb466eeec6124875392b526595b2",
+    "DEGNULL_XGB__run0.npz": "2efe994c268906d17afb5f630ffb9c6992586218e9a0febeeb9313a9b03c82c9",
+    "DEGNULL_XGB__run1.npz": "c9c80c8f6236c99d902716b454c0e1d00b22d81e1dd70034bd77316e6b296a5c",
+    "DEGNULL_XGB__run2.npz": "ea518b2848f187966673f3f2c2d6729aafede308b1cb803c43dc6c8f42588110",
+    "DEGNULL_XGB__run3.npz": "cc84b34c175fab10c624696c363c54a4b0992cf4cb0ec8b60cff9e7d8f0b5aed",
+    "DEGNULL_XGB__run4.npz": "956a0e9938a819c357d04e4d492db232b6079195559fc7cd78615f28a9b62465",
+    "NOGRAPH__run0.npz": "246677c0c30460723db1ca0c40ba1a9bddf6af7b3c1808719850a36c3f30ae94",
+    "NOGRAPH__run1.npz": "961efc4db84336e34bcf826e4b2725db79a1533f7f6bdff580165359f940295e",
+    "NOGRAPH__run2.npz": "2cb6217ff11bb2b0b8e4b77fd79165ea73b874224f1315d342211daaae1b0529",
+    "NOGRAPH__run3.npz": "7e593cb9e19b3aed1e178ae6d9cd13b60a475ea9b855c91a534da14b96f044ad",
+    "NOGRAPH__run4.npz": "d19932817eaa8d6da6036e3e8401d42acbfe60e62219c4947b2a1e6b457cb3c9",
+    "RGCN__run0.npz": "06f604a467b27cab47942be5a9368ef22f8577930fc646a3483cfa97e877fe3f",
+    "RGCN__run1.npz": "e85e37f986c26b9731624a283272656bf812b608a727456f0408faa22ef7693b",
+    "RGCN__run2.npz": "dc210eee55229ed79c1006aa2663245ca85c0da3639d89df09618bcc2c43c886",
+    "RGCN__run3.npz": "c6344ae960d3c670b2d31eb3594c6da814e2c1ac03b1b2849c66012367ca8ad3",
+    "RGCN__run4.npz": "d4de223e564250df86f29337646cc0d2d997e70f87f7faca2187caaeef373abe",
+    "RGCN_NOOWN__run0.npz": "5e9b88e617a0c1a96d485507c2f5fc64c6756de2d49a63157d47ca4b50e57df9",
+    "RGCN_NOOWN__run1.npz": "882be7ff3bd656317c3c579bd356fb952595ae53d6a9955838a1eebe35487c4c",
+    "RGCN_NOOWN__run2.npz": "d92bc83327565b7ea39d13f0e42535a8bab0c0afec9051c9b080951c82fc6059",
+    "RGCN_NOOWN__run3.npz": "90d3a0ecfaabb38ee71b6e91e30a1fe58c1a4d14a2889937a2c5d71eea994d88",
+    "RGCN_NOOWN__run4.npz": "42f9bd3744c9409c1590acfaf5c5fb422427d47f4bffc3af948a4a922c03ade1"
+  }
+}

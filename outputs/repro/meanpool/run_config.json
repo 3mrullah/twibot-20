@@ -1,0 +1,31 @@
+{
+  "users": "train_subset",
+  "tag": "meanpool",
+  "root": "repro",
+  "protocols": [
+    "random",
+    "chrono"
+  ],
+  "configs": [
+    "F1"
+  ],
+  "clfs": [
+    "LR",
+    "SVM",
+    "RF",
+    "XGB",
+    "MLP"
+  ],
+  "runs": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "text": "meanpool",
+  "ner": "totalall",
+  "age": "float",
+  "svm_dual": "auto",
+  "jobs": 8
+}

@@ -1,0 +1,31 @@
+{
+  "features": [
+    "statuses_count",
+    "followers_count",
+    "friends_count",
+    "favourites_count",
+    "listed_count",
+    "default_profile",
+    "profile_use_background_image",
+    "verified",
+    "tweet_freq",
+    "followers_growth_rate",
+    "friends_growth_rate",
+    "favourites_growth_rate",
+    "listed_growth_rate",
+    "followers_friends_ratio",
+    "screen_name_length",
+    "num_digits_in_screen_name",
+    "name_length",
+    "num_digits_in_name",
+    "description_length",
+    "screen_name_likelihood"
+  ],
+  "n_features": 20,
+  "source": "arXiv:1911.09179v1 Table 1",
+  "classifier": "RandomForestClassifier(n_estimators=100, random_state=run), other params sklearn defaults",
+  "variants": {
+    "ref2022": "2022-01-01 00:00:00+00:00",
+    "latestcreated": "2020-09-04 07:55:38+00:00"
+  }
+}

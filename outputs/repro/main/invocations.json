@@ -1,0 +1,6 @@
+{"note": "run_config.json in this folder is overwritten by each invocation; all four used the default implementation variant (text concat_raw_space, NER totalall, age float, svm dual auto). See logs/e1_grid.log and logs/e1_main_profile_only.log.",
+ "invocations": [
+  "run_grid.py --users train_subset --tag main --protocols random chrono --configs F3 F4 F5 F6 F7 --jobs 4",
+  "run_grid.py --users train_subset --tag main --protocols random chrono --configs all13 --jobs 8",
+  "run_grid.py --users train_subset --tag main --protocols chrono --configs F13noVer --jobs 8",
+  "run_grid.py --users train_subset --tag main --protocols rolling_1 rolling_2 rolling_3 rolling_4 --configs F13 --jobs 8"]}

@@ -1,0 +1,4 @@
+model,fits,best_epoch_median,best_epoch_min,best_epoch_max,epochs_run_max,cap_bound_share_1000,n_cap_bound_1000,parent_cap_bound_share_200,parent_patience_exhausted_share,parent_best_epoch_median
+NOGRAPH,35,213.0,83,537,568,0.0,0,0.7142857142857143,0.2857142857142857,192.0
+RGCN,35,224.0,98,351,382,0.0,0,0.7428571428571429,0.3142857142857143,191.0
+RGCN_NOOWN,35,204.0,85,565,596,0.0,0,0.6285714285714286,0.37142857142857144,176.0

@@ -1,0 +1,14 @@
+{
+  "F15": {
+    "drop_macro_f1_min": 0.2233504279755507,
+    "drop_macro_f1_max": 0.3005029181391738,
+    "drop_human_recall_min": 0.42517632922193005,
+    "drop_human_recall_max": 0.4915695194050497,
+    "drop_bot_recall_min": -0.0010125728840224557,
+    "drop_bot_recall_max": 0.005523578839599086,
+    "every_classifier_human_drop_exceeds_bot_drop": true,
+    "every_classifier_drop_exceeds_text_drop_same_classifier": true
+  },
+  "F1_text_drop_macro_f1_min": 0.02002054960837507,
+  "F1_text_drop_macro_f1_max": 0.03476430130301078
+}

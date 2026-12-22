@@ -1,0 +1,28 @@
+{
+  "title": "Pre-registered headline contrasts and uncertainty design",
+  "written": "2026-11-30, Stage 4, before any pooled, official-split or new-experiment result exists",
+  "frozen_by": "SHA-256 in outputs/prereg/prereg_hashes.txt",
+  "multiplicity_statement": "All intervals are unadjusted 95% percentile bootstrap intervals and are descriptive. No p-values and no significance language are used. Only the contrasts listed under 'headline' are discussed as findings in the Abstract, Introduction and Conclusion; every other delta is reported in tables or the supplement without interpretive emphasis.",
+  "headline": [
+    {"id": "H1", "contrast": "F13 - F11", "meaning": "NER added after Text+Metadata+Activity", "protocols": ["chrono", "random"], "unit": "paired within-classifier Macro-F1 delta, each of the 5 classifiers"},
+    {"id": "H2", "contrast": "F11 - F9", "meaning": "Activity added after Text+Metadata", "protocols": ["chrono", "random"], "unit": "paired within-classifier Macro-F1 delta"},
+    {"id": "H3", "contrast": "F9 - F1", "meaning": "Metadata added to Text (concat and mean-pooled text)", "protocols": ["chrono", "random"], "unit": "paired within-classifier Macro-F1 delta"},
+    {"id": "H4", "contrast": "drop(F3) - drop(F1)", "meaning": "random-to-chronological drop of standalone Metadata relative to Text-only (overstatement of Metadata by the random-split ablation)", "protocols": ["random vs chrono"], "unit": "best_cell and per-classifier Macro-F1; human recall"},
+    {"id": "H5", "contrast": "F5 vs F3; F3 - F6", "meaning": "verification status alone vs full Metadata; verification status within Metadata", "protocols": ["chrono", "random"], "unit": "Macro-F1, human-class coverage"},
+    {"id": "H6", "contrast": "F13 - F16; F3 - F15", "meaning": "account age within Full and within Metadata (E8)", "protocols": ["chrono", "random"], "unit": "paired within-classifier Macro-F1 delta"},
+    {"id": "H7", "contrast": "regret(random validation) - regret(chronological validation)", "meaning": "practical value of chronological validation for selection (E10)", "protocols": ["chrono", "rolling folds 2-4"], "unit": "Macro-F1 points"},
+    {"id": "H8", "contrast": "official-split dev-selected cell (all 1,183 test users)", "meaning": "external reference point (Table 12)", "protocols": ["official"], "unit": "Accuracy, Bot-F1, MCC, Macro-F1 with bootstrap interval"}
+  ],
+  "bootstrap": {
+    "resampling": "plain user-level resampling with replacement of the test users (natural class prevalence, NOT stratified by class)",
+    "B": {"table12_official": 2000, "all_other": 1000},
+    "seed": 20261130,
+    "rng": "numpy.random.default_rng(seed); one index matrix of shape (B, n_test) is drawn per test set and reused",
+    "paired": "for a paired delta (configuration A minus B, same classifier), both configurations are evaluated on the identical resample indices; the interval is the percentile interval of the B resampled deltas",
+    "seed_aggregation": "for a fixed test set (chronological, rolling folds, official), each resample computes the metric for each of the 5 runs' predictions on the same resampled users and averages over runs; the interval therefore covers test-user sampling for the five-run mean, not training variance",
+    "random_protocol": "each run has its own test set; intervals are computed per run and are not additive; the main text reports the run-wise intervals' mean lower and mean upper bound, labelled as such, and the supplement lists all five",
+    "degenerate_resamples": "a resample in which one class is absent is redrawn (counted and reported)",
+    "interval": "2.5th and 97.5th percentiles"
+  },
+  "comparability_rule_table12": "A difference between our row and a published value that is smaller than the half-width of our row's 95% bootstrap interval is called 'not resolvable'. Otherwise the difference is reported with its sign and size, without ranking language. Graph-based rows are orientation only and are never compared."
+}

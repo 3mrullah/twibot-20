@@ -1,0 +1,28 @@
+{
+ "userset": "train_subset",
+ "protocol": "chrono",
+ "n_train": 6578,
+ "n_test": 1645,
+ "stripped": {
+  "n_unique_test_texts": 199328,
+  "n_shared": 6138,
+  "share_pct": 3.0793466045914273,
+  "n_shared_retweets": 6052,
+  "retweet_pct": 98.59889214727924,
+  "affected_test_users": 726,
+  "remaining_test_users": 919,
+  "remaining_bots": 559,
+  "remaining_humans": 360
+ },
+ "ws_lower": {
+  "n_unique_test_texts": 199286,
+  "n_shared": 6154,
+  "share_pct": 3.08802424656022,
+  "n_shared_retweets": 6056,
+  "retweet_pct": 98.40753981150472,
+  "affected_test_users": 734,
+  "remaining_test_users": 911,
+  "remaining_bots": 553,
+  "remaining_humans": 358
+ }
+}

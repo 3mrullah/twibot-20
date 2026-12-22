@@ -1,0 +1,6 @@
+target,random_order,target_order,top3_random,top3_target,top3_overlap,top5_overlap
+chrono,F9 > F13 > F11 > F12 > F10 > F7 > F3 > F5 > F6 > F8 > F4 > F1 > F2,F9 > F13 > F11 > F10 > F1 > F8 > F2 > F12 > F4 > F3 > F7 > F6 > F5,"F9,F13,F11","F9,F13,F11",3,4
+rolling_1,F9 > F13 > F11 > F12 > F10 > F7 > F3 > F5 > F6 > F8 > F4 > F1 > F2,F13 > F9 > F11 > F12 > F10 > F3 > F7 > F5 > F8 > F1 > F6 > F4 > F2,"F9,F13,F11","F13,F9,F11",3,5
+rolling_2,F9 > F13 > F11 > F12 > F10 > F7 > F3 > F5 > F6 > F8 > F4 > F1 > F2,F13 > F11 > F9 > F10 > F8 > F1 > F12 > F3 > F7 > F5 > F6 > F4 > F2,"F9,F13,F11","F13,F11,F9",3,4
+rolling_3,F9 > F13 > F11 > F12 > F10 > F7 > F3 > F5 > F6 > F8 > F4 > F1 > F2,F13 > F9 > F11 > F10 > F1 > F8 > F12 > F2 > F3 > F4 > F6 > F7 > F5,"F9,F13,F11","F13,F9,F11",3,4
+rolling_4,F9 > F13 > F11 > F12 > F10 > F7 > F3 > F5 > F6 > F8 > F4 > F1 > F2,F13 > F9 > F11 > F10 > F8 > F1 > F12 > F2 > F7 > F4 > F3 > F6 > F5,"F9,F13,F11","F13,F9,F11",3,4

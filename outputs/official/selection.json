@@ -1,0 +1,96 @@
+{
+  "written_utc": "2026-11-30T17:01:56.373500+00:00",
+  "rule_file": "outputs/prereg/table12_selection_rule.json",
+  "rule_sha256": "d55e6fb69fc126d3bd20080f249d501f0c63a628201f027525da25dea87b4544",
+  "selected_on": "official dev only; no official-test prediction or label existed when this file was written",
+  "primary": {
+    "rep": "concat",
+    "config": "F13",
+    "clf": "XGB",
+    "dev_macro_f1_5run_mean": 0.855562669280677,
+    "dev_mcc_5run_mean": 0.7225442016576374,
+    "dims": 781,
+    "dev_set": "dev_2350",
+    "n_pool_cells": 65,
+    "n_tied_on_macro_f1": 1,
+    "runner_up": {
+      "cell": "concat__F9__XGB",
+      "dev_macro_f1": 0.8548915186949373
+    }
+  },
+  "context_text_free": {
+    "rep": "concat",
+    "config": "F12",
+    "clf": "XGB",
+    "dev_macro_f1_5run_mean": 0.8076698555898375,
+    "dev_mcc_5run_mean": 0.6378892552294841,
+    "dims": 13,
+    "dev_set": "dev_2350",
+    "n_pool_cells": 35,
+    "n_tied_on_macro_f1": 1,
+    "runner_up": {
+      "cell": "concat__F12__MLP",
+      "dev_macro_f1": 0.8075316980467072
+    }
+  },
+  "context_text_only": {
+    "rep": "concat",
+    "config": "F1",
+    "clf": "XGB",
+    "dev_macro_f1_5run_mean": 0.7330740817890425,
+    "dev_mcc_5run_mean": 0.471162964812459,
+    "dims": 768,
+    "dev_set": "dev_2350",
+    "n_pool_cells": 5,
+    "n_tied_on_macro_f1": 1,
+    "runner_up": {
+      "cell": "concat__F1__SVM",
+      "dev_macro_f1": 0.7317124590757091
+    }
+  },
+  "meanpool": {
+    "rep": "meanpool",
+    "config": "F13",
+    "clf": "XGB",
+    "dev_macro_f1_5run_mean": 0.8568203812620176,
+    "dev_mcc_5run_mean": 0.7204352992518365,
+    "dims": 781,
+    "dev_set": "dev_2350",
+    "n_pool_cells": 30,
+    "n_tied_on_macro_f1": 1,
+    "runner_up": {
+      "cell": "meanpool__F9__XGB",
+      "dev_macro_f1": 0.8544891352600972
+    }
+  },
+  "baseline": {
+    "rep": "profile",
+    "config": "YANG_latestcreated",
+    "clf": "RF",
+    "dev_macro_f1_5run_mean": 0.7903219415635206,
+    "dev_mcc_5run_mean": 0.6277351841272927,
+    "dims": 20,
+    "dev_set": "dev_2350",
+    "n_pool_cells": 2,
+    "n_tied_on_macro_f1": 1,
+    "runner_up": {
+      "cell": "profile__YANG_ref2022__RF",
+      "dev_macro_f1": 0.7899745835985076
+    }
+  },
+  "fallback_for_tweetless": {
+    "rep": "concat",
+    "config": "F7",
+    "clf": "XGB",
+    "dev_macro_f1_5run_mean": 0.7863069039247961,
+    "dev_mcc_5run_mean": 0.6156159287002334,
+    "dims": 8,
+    "dev_set": "dev_2365",
+    "n_pool_cells": 25,
+    "n_tied_on_macro_f1": 1,
+    "runner_up": {
+      "cell": "concat__F7__MLP",
+      "dev_macro_f1": 0.7838589989552613
+    }
+  }
+}

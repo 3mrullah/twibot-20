@@ -1,0 +1,329 @@
+{
+  "criteria_file": "outputs/prereg/claims_criteria.json",
+  "criteria_sha256_verified": true,
+  "claims": {
+    "C1": {
+      "verdict": "holds",
+      "top3_random": [
+        "F9",
+        "F13",
+        "F11"
+      ],
+      "top3_chrono": [
+        "F9",
+        "F13",
+        "F11"
+      ],
+      "shared": 3,
+      "fourth_random": "F12",
+      "fourth_chrono": "F10",
+      "values_random": {
+        "F9": 0.8605,
+        "F13": 0.8604,
+        "F11": 0.8598,
+        "F12": 0.8219
+      },
+      "values_chrono": {
+        "F9": 0.7454,
+        "F13": 0.7454,
+        "F11": 0.7416,
+        "F10": 0.7186
+      },
+      "sd_random": {
+        "F9": 0.0048,
+        "F13": 0.0039,
+        "F11": 0.0033,
+        "F12": 0.007
+      },
+      "sd_chrono": {
+        "F9": 0.0023,
+        "F13": 0.0041,
+        "F11": 0.0023,
+        "F10": 0.0021
+      },
+      "substitution_rule_applied": false,
+      "secondary_top3_mean_over_classifiers": {
+        "random": [
+          "F13",
+          "F9",
+          "F11"
+        ],
+        "chrono": [
+          "F13",
+          "F9",
+          "F11"
+        ]
+      }
+    },
+    "C2": {
+      "verdict": "holds",
+      "n_configs_satisfying": 3,
+      "details": {
+        "F3": {
+          "drop_macro_f1": 0.27468934333101225,
+          "drop_macro_f1_F1": 0.02635739985272989,
+          "a": true,
+          "drop_human_recall": 0.3993941444056809,
+          "drop_bot_recall": 0.10855006055460525,
+          "b": true,
+          "clf_random": "MLP",
+          "clf_chrono": "RF"
+        },
+        "F4": {
+          "drop_macro_f1": 0.1961850577717298,
+          "drop_macro_f1_F1": 0.02635739985272989,
+          "a": true,
+          "drop_human_recall": 0.35796548642631026,
+          "drop_bot_recall": 0.012646548387499457,
+          "b": true,
+          "clf_random": "XGB",
+          "clf_chrono": "RF"
+        },
+        "F6": {
+          "drop_macro_f1": 0.2265971800172224,
+          "drop_macro_f1_F1": 0.02635739985272989,
+          "a": true,
+          "drop_human_recall": 0.43739542680002225,
+          "drop_bot_recall": -0.048738341677799446,
+          "b": true,
+          "clf_random": "XGB",
+          "clf_chrono": "LR"
+        }
+      }
+    },
+    "C3": {
+      "verdict": "holds",
+      "a": true,
+      "b": true,
+      "random_F5_macro_f1": 0.7979746930822831,
+      "random_F3_macro_f1": 0.8032243282487477,
+      "coverage_random": 0.5837994214079074,
+      "coverage_chrono": 0.08769633507853403,
+      "chrono_human_precision_F5": 1.0,
+      "clf_random": "LR",
+      "clf_chrono": "LR"
+    },
+    "C4": {
+      "verdict": "holds",
+      "spearman_rho_best_cell": 0.47802197802197804,
+      "per_classifier_rho": {
+        "LR": 0.47802197802197804,
+        "SVM": 0.4230769230769231,
+        "RF": 0.4010989010989011,
+        "XGB": 0.47802197802197804,
+        "MLP": 0.45604395604395603
+      }
+    },
+    "C5": {
+      "verdict": "holds",
+      "details": {
+        "F8-F1": {
+          "deltas": {
+            "LR": -0.0032,
+            "SVM": -0.0068,
+            "RF": 0.0048,
+            "XGB": 0.0064,
+            "MLP": -0.0062
+          },
+          "ci": {
+            "LR": [
+              -0.0114,
+              0.0042
+            ],
+            "SVM": [
+              -0.0158,
+              0.0013
+            ],
+            "RF": [
+              -0.0001,
+              0.0101
+            ],
+            "XGB": [
+              0.0003,
+              0.0122
+            ],
+            "MLP": [
+              -0.0141,
+              0.0019
+            ]
+          },
+          "mixed_signs": true,
+          "every_interval_contains_0": false,
+          "no_effect_condition": true,
+          "same_sign_excluding_0": 1
+        },
+        "F13-F11": {
+          "deltas": {
+            "LR": -0.0006,
+            "SVM": 0.0009,
+            "RF": 0.0024,
+            "XGB": 0.007,
+            "MLP": 0.0037
+          },
+          "ci": {
+            "LR": [
+              -0.0082,
+              0.0064
+            ],
+            "SVM": [
+              -0.0062,
+              0.0079
+            ],
+            "RF": [
+              -0.0013,
+              0.0062
+            ],
+            "XGB": [
+              0.0012,
+              0.0126
+            ],
+            "MLP": [
+              -0.0033,
+              0.0106
+            ]
+          },
+          "mixed_signs": true,
+          "every_interval_contains_0": false,
+          "no_effect_condition": true,
+          "same_sign_excluding_0": 1
+        }
+      },
+      "note": "criteria: holds if both comparisons satisfy the no-effect condition; weaker if exactly one; does not hold if both have >=4 same-sign deltas with intervals excluding 0"
+    },
+    "C6": {
+      "verdict": "holds",
+      "fold_best_macro_f1": [
+        0.8232138256177368,
+        0.82433108695951,
+        0.7755267503743666,
+        0.7359019284955737
+      ],
+      "fold_best_clf": [
+        "XGB",
+        "XGB",
+        "XGB",
+        "MLP"
+      ]
+    },
+    "C7": {
+      "verdict": "holds",
+      "n_classifiers": 5,
+      "details": {
+        "LR": {
+          "random_human_recall": 0.8133076181292189,
+          "chrono_human_recall": 0.5615183246073299,
+          "a": true,
+          "random_macro_f1": 0.847535496673145,
+          "matched_macro_f1": 0.72001925871163,
+          "b": true
+        },
+        "SVM": {
+          "random_human_recall": 0.8115718418514947,
+          "chrono_human_recall": 0.5667539267015707,
+          "a": true,
+          "random_macro_f1": 0.8472207930204192,
+          "matched_macro_f1": 0.7200919229731405,
+          "b": true
+        },
+        "RF": {
+          "random_human_recall": 0.7785920925747348,
+          "chrono_human_recall": 0.5329842931937172,
+          "a": true,
+          "random_macro_f1": 0.85159612885712,
+          "matched_macro_f1": 0.7235725113534727,
+          "b": true
+        },
+        "XGB": {
+          "random_human_recall": 0.7687560270009642,
+          "chrono_human_recall": 0.5146596858638743,
+          "a": true,
+          "random_macro_f1": 0.860399100840749,
+          "matched_macro_f1": 0.7210605103318644,
+          "b": true
+        },
+        "MLP": {
+          "random_human_recall": 0.7982642237222758,
+          "chrono_human_recall": 0.5479057591623037,
+          "a": true,
+          "random_macro_f1": 0.8431968762504288,
+          "matched_macro_f1": 0.7189173017769186,
+          "b": true
+        }
+      }
+    },
+    "C8": {
+      "verdict": "holds",
+      "n_classifiers": 5,
+      "diff_without_overlap_minus_all": {
+        "LR": -0.0179,
+        "SVM": -0.018,
+        "RF": -0.0158,
+        "XGB": -0.0204,
+        "MLP": -0.0195
+      }
+    }
+  },
+  "E7_meanpool_fusion": {
+    "verdict": "persists",
+    "meanpool_F9-F1_chrono": {
+      "LR": 0.0477,
+      "SVM": 0.032,
+      "RF": 0.037,
+      "XGB": 0.0381,
+      "MLP": 0.0377
+    },
+    "meanpool_ci": {
+      "LR": [
+        0.0305,
+        0.0657
+      ],
+      "SVM": [
+        0.0135,
+        0.051
+      ],
+      "RF": [
+        0.0236,
+        0.0505
+      ],
+      "XGB": [
+        0.0244,
+        0.0528
+      ],
+      "MLP": [
+        0.0251,
+        0.0505
+      ]
+    },
+    "concat_F9-F1_chrono": {
+      "LR": 0.0479,
+      "SVM": 0.045,
+      "RF": 0.0624,
+      "XGB": 0.0471,
+      "MLP": 0.0359
+    },
+    "n_positive": 5,
+    "n_ci_excluding_0": 5,
+    "median_meanpool": 0.03766344408215605,
+    "median_concat": 0.047139836642867916
+  },
+  "E8_age_ablation": {
+    "F15_satisfies_C2_a": true,
+    "F15_satisfies_C2_b": true,
+    "F3_satisfies_C2": true,
+    "C2_reopened": false,
+    "F15_drop_macro_f1": 0.2549563423026807,
+    "F15_drop_human_recall": 0.35169513346493864,
+    "F15_drop_bot_recall": 0.13290924300500662,
+    "F14_random": 0.6062591523543395,
+    "F14_chrono": 0.4029471544715447,
+    "F15_random": 0.8025801993717561,
+    "F15_chrono": 0.5476238570690753,
+    "F16_random": 0.8641024265492842,
+    "F16_chrono": 0.7488098040219965
+  },
+  "E10_selection_regret": {
+    "regret_b_lt_a_chrono": false,
+    "rolling_folds_with_b_lt_a": 0,
+    "benefit_claimed": false
+  }
+}

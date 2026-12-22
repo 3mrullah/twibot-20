@@ -1,0 +1,126 @@
+{
+  "counts": {
+    "deterministic|DEVIATION": 0,
+    "deterministic|info": 0,
+    "deterministic|match": 0,
+    "deterministic|near": 1,
+    "deterministic|ok": 32,
+    "deterministic|same": 0,
+    "exact|DEVIATION": 0,
+    "exact|info": 0,
+    "exact|match": 51,
+    "exact|near": 0,
+    "exact|ok": 0,
+    "exact|same": 0,
+    "info|DEVIATION": 0,
+    "info|info": 25,
+    "info|match": 0,
+    "info|near": 0,
+    "info|ok": 0,
+    "info|same": 19,
+    "stochastic|DEVIATION": 2,
+    "stochastic|info": 4,
+    "stochastic|match": 0,
+    "stochastic|near": 7,
+    "stochastic|ok": 156,
+    "stochastic|same": 0
+  },
+  "largest_deviations": [
+    {
+      "group": "ranks",
+      "item": "Spearman rho best-per-config random vs chrono",
+      "old": 0.41,
+      "new": 0.36,
+      "diff": -0.05,
+      "status": "ok"
+    },
+    {
+      "group": "Table6",
+      "item": "chrono F2 same-classifier Macro-F1 (XGB)",
+      "old": 0.5801,
+      "new": 0.536,
+      "diff": -0.0441,
+      "status": "DEVIATION"
+    },
+    {
+      "group": "Table11",
+      "item": "MLP matched human_f1",
+      "old": 0.6497,
+      "new": 0.614,
+      "diff": -0.0357,
+      "status": "DEVIATION"
+    },
+    {
+      "group": "Table11",
+      "item": "MLP orig human_f1",
+      "old": 0.6154,
+      "new": 0.5865,
+      "diff": -0.0289,
+      "status": "near"
+    },
+    {
+      "group": "Table6",
+      "item": "random F2 same-classifier Macro-F1 (XGB)",
+      "old": 0.5747,
+      "new": 0.5525,
+      "diff": -0.0222,
+      "status": "near"
+    },
+    {
+      "group": "Table7",
+      "item": "random F9-F1 range high",
+      "old": 0.1622,
+      "new": 0.1405,
+      "diff": -0.0217,
+      "status": "near"
+    },
+    {
+      "group": "Table11",
+      "item": "MLP matched macro_f1",
+      "old": 0.7163,
+      "new": 0.6961,
+      "diff": -0.0202,
+      "status": "near"
+    },
+    {
+      "group": "Table8",
+      "item": "random F1 concat RF",
+      "old": 0.6841,
+      "new": 0.704,
+      "diff": 0.0199,
+      "status": "near"
+    },
+    {
+      "group": "Table11",
+      "item": "MLP orig balanced_accuracy",
+      "old": 0.7194,
+      "new": 0.7031,
+      "diff": -0.0163,
+      "status": "near"
+    },
+    {
+      "group": "Table11",
+      "item": "MLP matched balanced_accuracy",
+      "old": 0.7193,
+      "new": 0.7032,
+      "diff": -0.0161,
+      "status": "near"
+    },
+    {
+      "group": "Table11",
+      "item": "MLP matched auprc",
+      "old": 0.818,
+      "new": 0.8031,
+      "diff": -0.0149,
+      "status": "ok"
+    },
+    {
+      "group": "Table6",
+      "item": "random F2 best Macro-F1 (old XGB, new RF)",
+      "old": 0.5747,
+      "new": 0.5601,
+      "diff": -0.0146,
+      "status": "ok"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Dataset (distributed by its authors) and everything derived from it that holds account records
+/data/
+/outputs/cache/
+/outputs/gnn/cache/
+/outputs/graph_probe/degree_labelled.csv
+# Fitted models and third-party papers
+/outputs/official/models/
+/outputs/external/sources/
+# Local environment
+/.env/
+/logs/
+__pycache__/
+*.pyc

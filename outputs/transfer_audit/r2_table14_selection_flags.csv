@@ -1,0 +1,76 @@
+panel,target,row,test_selected,selected_classifiers,same_classifier_in_all_cells,note
+B,chrono,Text (F1),True,"{""random_F1"": ""XGB"", ""target_F1"": ""MLP""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,chrono,NER (F2),True,"{""random_F2"": ""RF"", ""target_F2"": ""MLP""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,chrono,Metadata (F3),True,"{""random_F3"": ""MLP"", ""target_F3"": ""RF""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,chrono,Activity (F4),True,"{""random_F4"": ""XGB"", ""target_F4"": ""RF""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,chrono,Verification (F5),True,"{""random_F5"": ""LR"", ""target_F5"": ""LR""}",True,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,chrono,Metadata w/o verification (F6),True,"{""random_F6"": ""XGB"", ""target_F6"": ""LR""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,chrono,Metadata+Activity (F7),True,"{""random_F7"": ""MLP"", ""target_F7"": ""RF""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,chrono,Metadata over Text (F9-F1),True,"{""random_F9"": ""XGB"", ""random_F1"": ""XGB"", ""target_F9"": ""RF"", ""target_F1"": ""MLP""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,chrono,Activity over Text (F10-F1),True,"{""random_F10"": ""XGB"", ""random_F1"": ""XGB"", ""target_F10"": ""RF"", ""target_F1"": ""MLP""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,chrono,NER over Text (F8-F1),True,"{""random_F8"": ""MLP"", ""random_F1"": ""XGB"", ""target_F8"": ""XGB"", ""target_F1"": ""MLP""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+A,chrono,"Spearman rho, best cells",True,max over classifiers per configuration on each test set,,
+A,chrono,"Kendall tau, best cells",True,max over classifiers per configuration on each test set,,
+A,chrono,Top-3 shared,True,max over classifiers per configuration on each test set,,
+A,chrono,Top-5 shared,True,max over classifiers per configuration on each test set,,
+A,chrono,"Spearman rho, per-classifier range",False,none (fixed classifier; range over 5),True,per-classifier intervals in rank_transfer.csv
+B,rolling_1,Text (F1),True,"{""random_F1"": ""XGB"", ""target_F1"": ""XGB""}",True,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_1,NER (F2),True,"{""random_F2"": ""RF"", ""target_F2"": ""MLP""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_1,Metadata (F3),True,"{""random_F3"": ""MLP"", ""target_F3"": ""XGB""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_1,Activity (F4),True,"{""random_F4"": ""XGB"", ""target_F4"": ""XGB""}",True,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_1,Verification (F5),True,"{""random_F5"": ""LR"", ""target_F5"": ""LR""}",True,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_1,Metadata w/o verification (F6),True,"{""random_F6"": ""XGB"", ""target_F6"": ""XGB""}",True,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_1,Metadata+Activity (F7),True,"{""random_F7"": ""MLP"", ""target_F7"": ""XGB""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_1,Metadata over Text (F9-F1),True,"{""random_F9"": ""XGB"", ""random_F1"": ""XGB"", ""target_F9"": ""RF"", ""target_F1"": ""XGB""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_1,Activity over Text (F10-F1),True,"{""random_F10"": ""XGB"", ""random_F1"": ""XGB"", ""target_F10"": ""RF"", ""target_F1"": ""XGB""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_1,NER over Text (F8-F1),True,"{""random_F8"": ""MLP"", ""random_F1"": ""XGB"", ""target_F8"": ""XGB"", ""target_F1"": ""XGB""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+A,rolling_1,"Spearman rho, best cells",True,max over classifiers per configuration on each test set,,
+A,rolling_1,"Kendall tau, best cells",True,max over classifiers per configuration on each test set,,
+A,rolling_1,Top-3 shared,True,max over classifiers per configuration on each test set,,
+A,rolling_1,Top-5 shared,True,max over classifiers per configuration on each test set,,
+A,rolling_1,"Spearman rho, per-classifier range",False,none (fixed classifier; range over 5),True,per-classifier intervals in rank_transfer.csv
+B,rolling_2,Text (F1),True,"{""random_F1"": ""XGB"", ""target_F1"": ""XGB""}",True,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_2,NER (F2),True,"{""random_F2"": ""RF"", ""target_F2"": ""MLP""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_2,Metadata (F3),True,"{""random_F3"": ""MLP"", ""target_F3"": ""MLP""}",True,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_2,Activity (F4),True,"{""random_F4"": ""XGB"", ""target_F4"": ""XGB""}",True,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_2,Verification (F5),True,"{""random_F5"": ""LR"", ""target_F5"": ""LR""}",True,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_2,Metadata w/o verification (F6),True,"{""random_F6"": ""XGB"", ""target_F6"": ""MLP""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_2,Metadata+Activity (F7),True,"{""random_F7"": ""MLP"", ""target_F7"": ""MLP""}",True,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_2,Metadata over Text (F9-F1),True,"{""random_F9"": ""XGB"", ""random_F1"": ""XGB"", ""target_F9"": ""XGB"", ""target_F1"": ""XGB""}",True,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_2,Activity over Text (F10-F1),True,"{""random_F10"": ""XGB"", ""random_F1"": ""XGB"", ""target_F10"": ""XGB"", ""target_F1"": ""XGB""}",True,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_2,NER over Text (F8-F1),True,"{""random_F8"": ""MLP"", ""random_F1"": ""XGB"", ""target_F8"": ""XGB"", ""target_F1"": ""XGB""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+A,rolling_2,"Spearman rho, best cells",True,max over classifiers per configuration on each test set,,
+A,rolling_2,"Kendall tau, best cells",True,max over classifiers per configuration on each test set,,
+A,rolling_2,Top-3 shared,True,max over classifiers per configuration on each test set,,
+A,rolling_2,Top-5 shared,True,max over classifiers per configuration on each test set,,
+A,rolling_2,"Spearman rho, per-classifier range",False,none (fixed classifier; range over 5),True,per-classifier intervals in rank_transfer.csv
+B,rolling_3,Text (F1),True,"{""random_F1"": ""XGB"", ""target_F1"": ""MLP""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_3,NER (F2),True,"{""random_F2"": ""RF"", ""target_F2"": ""MLP""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_3,Metadata (F3),True,"{""random_F3"": ""MLP"", ""target_F3"": ""RF""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_3,Activity (F4),True,"{""random_F4"": ""XGB"", ""target_F4"": ""XGB""}",True,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_3,Verification (F5),True,"{""random_F5"": ""LR"", ""target_F5"": ""LR""}",True,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_3,Metadata w/o verification (F6),True,"{""random_F6"": ""XGB"", ""target_F6"": ""XGB""}",True,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_3,Metadata+Activity (F7),True,"{""random_F7"": ""MLP"", ""target_F7"": ""RF""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_3,Metadata over Text (F9-F1),True,"{""random_F9"": ""XGB"", ""random_F1"": ""XGB"", ""target_F9"": ""RF"", ""target_F1"": ""MLP""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_3,Activity over Text (F10-F1),True,"{""random_F10"": ""XGB"", ""random_F1"": ""XGB"", ""target_F10"": ""XGB"", ""target_F1"": ""MLP""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_3,NER over Text (F8-F1),True,"{""random_F8"": ""MLP"", ""random_F1"": ""XGB"", ""target_F8"": ""XGB"", ""target_F1"": ""MLP""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+A,rolling_3,"Spearman rho, best cells",True,max over classifiers per configuration on each test set,,
+A,rolling_3,"Kendall tau, best cells",True,max over classifiers per configuration on each test set,,
+A,rolling_3,Top-3 shared,True,max over classifiers per configuration on each test set,,
+A,rolling_3,Top-5 shared,True,max over classifiers per configuration on each test set,,
+A,rolling_3,"Spearman rho, per-classifier range",False,none (fixed classifier; range over 5),True,per-classifier intervals in rank_transfer.csv
+B,rolling_4,Text (F1),True,"{""random_F1"": ""XGB"", ""target_F1"": ""XGB""}",True,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_4,NER (F2),True,"{""random_F2"": ""RF"", ""target_F2"": ""MLP""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_4,Metadata (F3),True,"{""random_F3"": ""MLP"", ""target_F3"": ""XGB""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_4,Activity (F4),True,"{""random_F4"": ""XGB"", ""target_F4"": ""RF""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_4,Verification (F5),True,"{""random_F5"": ""LR"", ""target_F5"": ""LR""}",True,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_4,Metadata w/o verification (F6),True,"{""random_F6"": ""XGB"", ""target_F6"": ""RF""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_4,Metadata+Activity (F7),True,"{""random_F7"": ""MLP"", ""target_F7"": ""RF""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_4,Metadata over Text (F9-F1),True,"{""random_F9"": ""XGB"", ""random_F1"": ""XGB"", ""target_F9"": ""MLP"", ""target_F1"": ""XGB""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_4,Activity over Text (F10-F1),True,"{""random_F10"": ""XGB"", ""random_F1"": ""XGB"", ""target_F10"": ""RF"", ""target_F1"": ""XGB""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+B,rolling_4,NER over Text (F8-F1),True,"{""random_F8"": ""MLP"", ""random_F1"": ""XGB"", ""target_F8"": ""XGB"", ""target_F1"": ""XGB""}",False,best cell chosen on each test set separately; interval re-selects the max in every resample
+A,rolling_4,"Spearman rho, best cells",True,max over classifiers per configuration on each test set,,
+A,rolling_4,"Kendall tau, best cells",True,max over classifiers per configuration on each test set,,
+A,rolling_4,Top-3 shared,True,max over classifiers per configuration on each test set,,
+A,rolling_4,Top-5 shared,True,max over classifiers per configuration on each test set,,
+A,rolling_4,"Spearman rho, per-classifier range",False,none (fixed classifier; range over 5),True,per-classifier intervals in rank_transfer.csv

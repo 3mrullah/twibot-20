@@ -1,0 +1,55 @@
+Frozen-design decision rules of the graph reference: outcomes (longer training, epoch cap 1000 (addendum))
+Design: outputs/gnn/design_frozen.json (SHA-256 30b2ee60e9f22a569e9263b615dd6deecb89e0665a4a75cd55fe435cd8069f7d,
+frozen 2026-12-01T07:16:48Z, before the first fit). Threshold 0.03 Macro-F1. Intervals: 95% user-level bootstrap.
+Protocols: random, chrono(logical), rolling folds 1-4, official (1,173 tweet-bearing test accounts).
+
+1. graph_reference_also_degrades_chronologically / graph_reference_is_robust / inconclusive
+   Rule: degrades if lower bound of D_RGCN > 0.03 and lower bound of human-recall drop > 0; robust if upper bound < 0.03.
+   Inputs: D_RGCN = 0.1096 [0.0900, 0.1291]; human-recall drop = 0.2703 [0.2315, 0.3048]
+   Outcome: graph_reference_also_degrades_chronologically
+
+2. relative_to_F13XGB
+   Rule: 'less' if upper bound of D_RGCN - D_F13XGB < 0; 'more' if lower bound > 0; otherwise no resolvable difference.
+   Inputs: D_RGCN - D_F13XGB = -0.0054 [-0.0203, +0.0095]
+   Outcome: no resolvable difference
+
+3. rgcn_beats_F13XGB_on_a_protocol (lower bound of RGCN - F13 XGB > 0; 'worse' if upper bound < 0)
+   random     +0.0056 [+0.0006, +0.0108] -> RGCN better
+   chrono     +0.0110 [-0.0028, +0.0251] -> not met
+   rolling_1  +0.0026 [-0.0135, +0.0183] -> not met
+   rolling_2  -0.0063 [-0.0230, +0.0100] -> not met
+   rolling_3  -0.0038 [-0.0209, +0.0137] -> not met
+   rolling_4  +0.0388 [+0.0178, +0.0593] -> RGCN better
+   official   -0.0077 [-0.0220, +0.0063] -> not met
+
+4. graph_helps (lower bound of RGCN - NOGRAPH > 0)
+   random     -0.0004 [-0.0027, +0.0020] -> not met
+   chrono     -0.0048 [-0.0097, -0.0001] -> not met
+   rolling_1  +0.0004 [-0.0043, +0.0048] -> not met
+   rolling_2  +0.0032 [-0.0030, +0.0086] -> not met
+   rolling_3  -0.0044 [-0.0111, +0.0021] -> not met
+   rolling_4  -0.0034 [-0.0091, +0.0030] -> not met
+   official   -0.0045 [-0.0091, -0.0004] -> not met
+   Met on: no protocol
+
+5. null_artefact_material (DEGNULL_XGB Macro-F1 lower bound > 0.5 on a protocol, OR RGCN - RGCN_NOOWN lower bound > 0)
+   random     DEGNULL 0.5949 [0.5848, 0.6053] (>0.5: True); RGCN-NOOWN +0.0002 [-0.0020, +0.0023] (>0: False) -> material
+   chrono     DEGNULL 0.4680 [0.4488, 0.4870] (>0.5: False); RGCN-NOOWN +0.0031 [-0.0011, +0.0074] (>0: False) -> not material
+   rolling_1  DEGNULL 0.5218 [0.4925, 0.5502] (>0.5: False); RGCN-NOOWN -0.0041 [-0.0085, +0.0004] (>0: False) -> not material
+   rolling_2  DEGNULL 0.5772 [0.5478, 0.6082] (>0.5: True); RGCN-NOOWN +0.0019 [-0.0033, +0.0072] (>0: False) -> material
+   rolling_3  DEGNULL 0.4802 [0.4524, 0.5058] (>0.5: False); RGCN-NOOWN -0.0030 [-0.0083, +0.0021] (>0: False) -> not material
+   rolling_4  DEGNULL 0.4453 [0.4229, 0.4692] (>0.5: False); RGCN-NOOWN +0.0070 [+0.0020, +0.0128] (>0: True) -> material
+   official   DEGNULL 0.5642 [0.5340, 0.5929] (>0.5: True); RGCN-NOOWN -0.0013 [-0.0066, +0.0041] (>0: False) -> material
+   Material on: ['random', 'rolling_2', 'rolling_4', 'official']
+   Largest |RGCN - NOOWN|: 0.0070; intervals excluding zero (either sign) on: ['rolling_4']
+
+Interpreted comparisons P5 (RGCN - Yang-style baseline, Macro-F1, paired)
+   random     vs latest creation +0.0612 [+0.0538, +0.0685]; vs 2022-01-01 +0.0615 [+0.0537, +0.0688]
+   chrono     vs latest creation +0.2327 [+0.2123, +0.2551]; vs 2022-01-01 +0.2377 [+0.2161, +0.2605]
+   rolling_1  vs latest creation +0.0747 [+0.0522, +0.0979]; vs 2022-01-01 +0.0739 [+0.0523, +0.0967]
+   rolling_2  vs latest creation +0.1021 [+0.0745, +0.1291]; vs 2022-01-01 +0.1048 [+0.0768, +0.1319]
+   rolling_3  vs latest creation +0.1906 [+0.1601, +0.2247]; vs 2022-01-01 +0.1941 [+0.1644, +0.2274]
+   rolling_4  vs latest creation +0.2253 [+0.1927, +0.2563]; vs 2022-01-01 +0.2653 [+0.2338, +0.2932]
+   official   vs latest creation +0.0460 [+0.0259, +0.0669]; vs 2022-01-01 +0.0483 [+0.0283, +0.0686]
+
+P1-P4, P6 and P8 values: see the JSON file, the graph-reference table of the paper and supplementary files S38-S46.

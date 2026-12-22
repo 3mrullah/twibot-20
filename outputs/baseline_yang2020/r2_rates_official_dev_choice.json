@@ -1,0 +1,16 @@
+{
+  "written_utc": "2026-12-01T06:04:16.057763+00:00",
+  "rule": "highest dev_2350 five-run-mean Macro-F1 (4 d.p.), tie-break MCC; same rule as the pre-registered baseline pool, applied to the rate-only cells (supplementary, not pre-registered)",
+  "dev_choice_overall": "YANGR_derived12_latestcreated",
+  "dev_choice_per_subset": {
+    "derived12": "YANGR_derived12_latestcreated",
+    "rates5": "YANGR_rates5_ref2022"
+  },
+  "dev_macro_f1_5run_mean": {
+    "YANGR_derived12_latestcreated": 0.7385730303223422,
+    "YANGR_derived12_ref2022": 0.7383788916122409,
+    "YANGR_rates5_ref2022": 0.7281235944401839,
+    "YANGR_rates5_latestcreated": 0.7254924712447723
+  },
+  "official_test_predicted_at_this_time": false
+}

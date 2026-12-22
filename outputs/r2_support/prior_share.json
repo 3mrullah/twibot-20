@@ -1,0 +1,9 @@
+{
+  "analysis_set": 11746,
+  "analysis_set_from_train_json": 8223,
+  "share_analysis_set_from_train_json": 0.7000681082921846,
+  "labelled_total": 11826,
+  "labelled_from_train_json": 8278,
+  "share_labelled_from_train_json": 0.699983088110942,
+  "note": "the previous paper version (r1) analysed train.json only; these accounts are part of every pooled protocol in round 1 and round 2"
+}

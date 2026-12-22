@@ -1,0 +1,2 @@
+30b2ee60e9f22a569e9263b615dd6deecb89e0665a4a75cd55fe435cd8069f7d  design_frozen.json
+frozen_utc 2026-12-01T07:16:48.872288+00:00

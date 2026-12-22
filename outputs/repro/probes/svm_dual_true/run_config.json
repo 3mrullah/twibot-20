@@ -1,0 +1,24 @@
+{
+  "users": "train_subset",
+  "tag": "svm_dual_true",
+  "root": "repro/probes",
+  "protocols": [
+    "chrono"
+  ],
+  "configs": [
+    "F1",
+    "F13",
+    "F13noVer"
+  ],
+  "clfs": [
+    "SVM"
+  ],
+  "runs": [
+    0
+  ],
+  "text": "concat_raw_space",
+  "ner": "totalall",
+  "age": "float",
+  "svm_dual": "true",
+  "jobs": 3
+}

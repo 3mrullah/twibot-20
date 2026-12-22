@@ -1,0 +1,162 @@
+{
+  "all_pass": true,
+  "checks": {
+    "1_ids_unique_within_and_across_files": {
+      "pass": true,
+      "details": {
+        "n": 11826,
+        "unique": 11826,
+        "per_file": {
+          "train": 8278,
+          "dev": 2365,
+          "test": 1183
+        }
+      }
+    },
+    "2_no_id_in_train_and_test_of_any_split": {
+      "pass": true,
+      "details": {
+        "n_split_files": 27
+      }
+    },
+    "3_support_neighbor_domain_never_read": {
+      "pass": true,
+      "details": {
+        "code_hits": 0,
+        "support_guard": "raises GuardError",
+        "record_keys": [
+          "ID",
+          "label",
+          "profile",
+          "source",
+          "tweet"
+        ]
+      }
+    },
+    "4_scaler_fitted_on_training_users_only": {
+      "pass": true,
+      "details": {
+        "scaled_cells_checked": 3715,
+        "per_root": {
+          "repro": 610,
+          "main_grid": 1200,
+          "meanpool_grid": 240,
+          "age_ablation": 150,
+          "selection_regret": 1170,
+          "official/dev_preds": 345
+        },
+        "mismatches": 0
+      }
+    },
+    "5_chronological_boundaries": {
+      "pass": true,
+      "details": {
+        "train_subset/chrono": {
+          "max_train": "2017-11-21 17:27:24+00:00",
+          "min_test": "2017-11-21 21:22:09+00:00",
+          "tie_moved": 0
+        },
+        "train_subset/rolling_1": {
+          "max_train": "2014-03-11 03:15:09+00:00",
+          "min_test": "2014-03-11 15:31:46+00:00",
+          "tie_moved": 0
+        },
+        "train_subset/rolling_2": {
+          "max_train": "2016-01-10 21:28:14+00:00",
+          "min_test": "2016-01-11 13:42:44+00:00",
+          "tie_moved": 0
+        },
+        "train_subset/rolling_3": {
+          "max_train": "2017-11-21 17:27:24+00:00",
+          "min_test": "2017-11-21 21:22:09+00:00",
+          "tie_moved": 0
+        },
+        "train_subset/rolling_4": {
+          "max_train": "2019-08-25 18:01:08+00:00",
+          "min_test": "2019-08-27 08:20:02+00:00",
+          "tie_moved": 0
+        },
+        "all/chrono": {
+          "max_train": "2017-11-02 20:19:00+00:00",
+          "min_test": "2017-11-03 01:34:00+00:00",
+          "tie_moved": 0
+        },
+        "all/rolling_1": {
+          "max_train": "2014-03-03 04:14:53+00:00",
+          "min_test": "2014-03-03 09:46:56+00:00",
+          "tie_moved": 0
+        },
+        "all/rolling_2": {
+          "max_train": "2015-12-13 23:41:56+00:00",
+          "min_test": "2015-12-14 03:05:29+00:00",
+          "tie_moved": 0
+        },
+        "all/rolling_3": {
+          "max_train": "2017-11-02 20:19:00+00:00",
+          "min_test": "2017-11-03 01:34:00+00:00",
+          "tie_moved": 0
+        },
+        "all/rolling_4": {
+          "max_train": "2019-08-30 12:35:56+00:00",
+          "min_test": "2019-08-31 18:16:42+00:00",
+          "tie_moved": 0
+        },
+        "all/e10_chrono_a": "partition of base training set; disjoint from base test",
+        "all/e10_chrono_b": {
+          "max_fit": "2015-12-13 15:11:58+00:00",
+          "min_val": "2015-12-13 23:41:56+00:00",
+          "tie_moved": 0
+        },
+        "all/e10_rolling_2_a": "partition of base training set; disjoint from base test",
+        "all/e10_rolling_2_b": {
+          "max_fit": "2014-05-13 00:14:02+00:00",
+          "min_val": "2014-05-14 14:41:45+00:00",
+          "tie_moved": 0
+        },
+        "all/e10_rolling_4_a": "partition of base training set; disjoint from base test",
+        "all/e10_rolling_4_b": {
+          "max_fit": "2017-07-15 20:57:25+00:00",
+          "min_val": "2017-07-15 23:09:25+00:00",
+          "tie_moved": 0
+        }
+      }
+    },
+    "6_official_test_guard": {
+      "pass": true,
+      "details": {
+        "missing": "refused",
+        "frozen": "released 1183 labels",
+        "altered": "refused",
+        "real_selection_exists": true,
+        "official_test_predictions_exist": true,
+        "real_selection_hash_verified": true,
+        "first_test_prediction_after_selection_s": 15.5,
+        "dev_prediction_files_free_of_test_users": true
+      }
+    },
+    "7_official_protocol_uses_no_pooled_statistic": {
+      "pass": true,
+      "details": {
+        "hyperparameters": "fixed constants in config.HP (no tuning code exists)",
+        "run_grid_refuses_official": true,
+        "official_py_reads_pooled_outputs": false
+      }
+    },
+    "8_preregistration_hashes_unchanged": {
+      "pass": true,
+      "details": {
+        "claims_criteria.json": "unchanged",
+        "headline_contrasts.json": "unchanged",
+        "table12_selection_rule.json": "unchanged",
+        "frozen": "frozen 2026-11-30T14:03:35Z"
+      }
+    },
+    "9_frozen_encoders": {
+      "pass": true,
+      "details": {
+        "roberta": "eval + inference_mode, no optimizer",
+        "spacy": "loaded as distributed, never updated"
+      }
+    }
+  }
+}

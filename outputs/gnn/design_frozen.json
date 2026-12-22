@@ -1,0 +1,114 @@
+{
+  "title": "BotRGCN-style RGCN on the labelled subgraph: frozen design (round 2, item B1)",
+  "written": "2026-12-01, before any GNN code was run and before any GNN prediction or metric existed",
+  "authorisation": "User decision 2026-12-01: BotRGCN-style inductive GNN on the labelled-only follow subgraph; support.json stays unread; the neighbor field is read only through code/neighbor_io.py.",
+  "naming": "The model is called 'BotRGCN-style RGCN on the labelled subgraph' everywhere. It is NOT BotRGCN as benchmarked and its numbers are not comparable to published BotRGCN numbers.",
+
+  "data": {
+    "users": "analysis set: the 11,746 tweet-bearing labelled accounts (train+dev+test; 80 tweetless excluded), identical to the main grid",
+    "graph_nodes": "only analysis-set accounts; list entries pointing to anything else (support or unknown IDs, the 80 tweetless accounts) are dropped",
+    "edges": "directed relation 'u follows v' = (v in following(u)) OR (u in follower(v)); deduplicated union over both lists (same construction as code/analysis/edge_probe.py); self-loops excluded. Each edge keeps the set of accounts whose list produced it ('lister' in {u, v, both}).",
+    "relations": "two relations for message passing into node i: rel 0 'followee' = accounts j that i follows (edge i->j), rel 1 'follower' = accounts j that follow i (edge j->i). Every edge therefore passes messages in both directions, under a different relation weight in each direction.",
+    "neighbor_null_indicator": "an account whose own neighbor field is null contributes no edges from its own lists; edges to it can still come from other accounts' lists. The indicator is NEVER an input of the RGCN or the no-graph model; it is an input only of control (b).",
+    "splits": "existing split files outputs/cache/splits/all/{random_0..4, chrono, rolling_1..4}.json and outputs/cache/splits/official/official.json (tweet-bearing: 8,223 train / 2,350 dev / 1,173 test). No new outer split is created."
+  },
+
+  "inputs_botrgcn_style": {
+    "text": "outputs/cache/text_meanpool.npy: per-user mean of per-tweet RoBERTa-base vectors (768-d), raw (no scaling). Chosen because BotRGCN represents tweets by averaging per-tweet RoBERTa representations; the concatenated-text cache used by F13 is not used here.",
+    "numeric_6": "followers_count, friends_count (BotRGCN 'followings'), favourites_count, statuses_count (raw counts from profile.parquet), active days (age_days from profile.parquet; any fixed reference date gives the same z-score), screen_name length (from users.parquet). Raw values, z-scored with mean/sd of the protocol's TRAINING accounts only.",
+    "categorical_6": "verified, protected, default_profile, default_profile_image, geo_enabled, profile_use_background_image as 0/1 (users.parquet).",
+    "deviations_from_botrgcn": [
+      "No description embedding: user descriptions were never embedded in the cache and no new embedding is computed (requirement: cached features only). BotRGCN's description branch is dropped.",
+      "Categorical properties: only the 6 boolean profile flags present in the cache are used; BotRGCN uses a longer list of boolean profile properties (e.g. contributors_enabled, is_translator, profile_background_tile, has_extended_profile) that are not cached.",
+      "Numeric/categorical lists, layer sizes and training hyperparameters below follow the BotRGCN paper and public code as recalled by the authors; they were not re-checked against the source in this run (no web access). The local TwiBot-22 paper text only states that BotRGCN uses description and tweet RoBERTa encodings, numerical and categorical properties, and an R-GCN.",
+      "Graph: labelled accounts only (no support nodes), neighbour lists capped at 10 per direction in the released files, deduplicated union of both lists with direction-specific relations (BotRGCN builds its edge list directly from each account's following/follower lists over the full benchmark graph).",
+      "Normalisation statistics are computed on training accounts only (inductive), not on all nodes.",
+      "Early stopping on an inner validation set (below) instead of a fixed number of epochs."
+    ]
+  },
+
+  "architecture": {
+    "branches": "Linear(768,32)+LeakyReLU (text); Linear(6,32)+LeakyReLU (numeric); Linear(6,32)+LeakyReLU (categorical)",
+    "input_layer": "concat (96) -> Linear(96,128) + LeakyReLU",
+    "rgcn": "one RGCN layer R(128->128, 2 relations, mean aggregation per relation, root (self) weight, bias) applied twice with SHARED weights (as in the BotRGCN code): h1 = R(h0); h1 = dropout(h1, 0.3); h2 = R(h1). No activation between the two applications.",
+    "output": "Linear(128,128)+LeakyReLU -> Linear(128,2); prediction = argmax; bot probability = softmax[:,1]",
+    "rgcn_layer_formula": "h_i' = W_root h_i + sum_{r in {0,1}} (1/|N_r(i)|) sum_{j in N_r(i)} W_r h_j + b; an empty N_r(i) contributes 0",
+    "loss": "unweighted cross-entropy (as BotRGCN)",
+    "optimiser": "Adam, lr 1e-3, weight_decay 5e-3, full batch",
+    "epochs": "max 200; early stopping on inner-validation cross-entropy, patience 30 epochs; the state with the lowest validation loss is restored (ties -> earliest epoch). No refit on the full training set after stopping.",
+    "device": "CPU, torch.use_deterministic_algorithms(True), torch.set_num_threads(8)",
+    "no_tuning": "None of these values is tuned. No test set (pooled test blocks or official test) is used for any choice."
+  },
+
+  "inner_validation": {
+    "pooled_protocols": "stratified random 10% of the protocol's training accounts (sklearn train_test_split, test_size=0.1, stratify=label, random_state=seed), the same rule for random, chronological and rolling. Rationale: mirrors the main grid's MLP (sklearn early_stopping, random 10% validation fraction) and gives the GNN no information about the newest cohort that the fixed-hyperparameter XGBoost never had. The latest-training-slice alternative is NOT run.",
+    "validation_nodes": "the validation accounts are training accounts: they are nodes of the training graph (features and edges present) but their labels enter only the early-stopping loss, never the training loss.",
+    "official": "official dev (2,350 tweet-bearing) is the validation set. Training graph = official-train accounts (8,223) and their mutual edges. Validation graph = train + dev nodes with all their mutual edges, dev labels unused except for the early-stopping loss. Test graph = train + test nodes (dev nodes NOT present), official-test labels unused until the single guarded evaluation."
+  },
+
+  "inductive_rule": {
+    "training_graph": "nodes = training accounts of the protocol; edges = edges with BOTH endpoints in the training accounts. No test node, no test-train or test-test edge, no test label.",
+    "evaluation_graph": "nodes = training accounts + evaluated accounts; edges = all edges among them (train-train, train-test, test-test); no label of an evaluated account is used. Normalisation statistics are the training ones.",
+    "official_test_access": "official-test predictions for all seeds and all model variants are written first; a freeze file lists their SHA-256; then official-test labels are obtained exactly once through data_io.official_test_labels (existing guard)."
+  },
+
+  "seeds": {
+    "values": [0, 1, 2, 3, 4],
+    "seed_controls": "torch.manual_seed, numpy seed and the inner-validation split seed",
+    "random_protocol_primary": "seed r is fitted on split random_r (the main grid's convention), so every paired comparison uses the same test users and the same run index as F13 XGBoost and the Yang-style baseline.",
+    "random_protocol_seed_check": "additionally every seed 0-4 is fitted on every random split (25 fits per model); used only to report seed variance (descriptive, not interpreted)."
+  },
+
+  "models": {
+    "RGCN": "BotRGCN-style RGCN on the labelled subgraph, main edge set (the graph reference)",
+    "NOGRAPH": "control (a): identical network and training, all edges removed (every RGCN application reduces to W_root h + b), i.e. an MLP on the same inputs",
+    "DEGNULL_XGB": "control (b): XGBoost (Table 3 hyperparameters, random_state=seed) on graph-only features: out-degree, in-degree, undirected degree, isolated flag (all computed in the training graph for training accounts and in the evaluation graph for evaluated accounts, main edge set), and the neighbor-null indicator",
+    "DEG_XGB": "descriptive companion of (b): the same without the null indicator",
+    "RGCN_NOOWN": "control (c): the RGCN where node i aggregates only over edges listed by the NEIGHBOUR (edge (i,j) is used for messages into i only if j's own list produced it). Node i's own lists - hence its null status - never shape its own first-hop neighbourhood. Not removable: (1) isolated-ness and in-list degree remain visible; (2) second-order traces through reciprocal listing (i's own list can feed messages into a neighbour j that i lists, and back at the second hop); (3) any correlation between being null and being listed by others is genuine graph signal and stays."
+  },
+
+  "evaluation": {
+    "metrics": "accuracy, Macro-F1 (primary), Bot-F1, Human-F1, MCC, human recall, bot recall, balanced accuracy (analysis/boot.py definitions); AUROC descriptive",
+    "bootstrap": "analysis/boot.py: numpy default_rng(20261130), plain user-level resampling, B = 1,000 pooled and 2,000 official, degenerate resamples redrawn, percentile 95% intervals, five-run mean under one weight matrix per test set; random protocol: mean over runs of the run-r value under W_r[b] (as in code/analysis/transfer_paired.py).",
+    "paired": "all models evaluated on one test set share the same weight matrix, so differences are paired. Random-to-later-block differences combine the two sides as independent resamples (the M2 construction).",
+    "comparators": {
+      "F13_XGB_concat": "outputs/main_grid/concat/preds/<protocol>__F13__XGB__run<r>.npz; official: outputs/official/test_preds/concat__F13__XGB__run<r>.npz (1,173)",
+      "F13_XGB_meanpool": "outputs/meanpool_grid/meanpool/preds/...; official meanpool__F13__XGB (secondary: same text representation as the RGCN)",
+      "YANG_latestcreated": "outputs/baseline_yang2020/preds/<protocol>__YANG_latestcreated__RF__run<r>.npz (the variant reported in the paper); official profile__YANG_latestcreated__RF (1,173). YANG_ref2022 reported as sensitivity."
+    }
+  },
+
+  "interpreted_comparisons": {
+    "P1_rgcn_chrono_drop": "D = Macro-F1(random, run mean) - Macro-F1(chrono, five-seed mean) for RGCN, with interval; also human-recall and bot-recall drops.",
+    "P2_drop_vs_F13XGB": "D_RGCN - D_F13XGB (concat), paired within each side.",
+    "P3_graph_contribution": "RGCN - NOGRAPH Macro-F1 per protocol (random, chrono, rolling 1-4, official), paired; and its change random vs chrono.",
+    "P4_rgcn_vs_F13XGB": "RGCN - F13 XGB (concat) per protocol, paired (Macro-F1, human recall).",
+    "P5_rgcn_vs_yang": "RGCN - YANG_latestcreated per protocol, paired.",
+    "P6_null_artefact": "DEGNULL_XGB per protocol and its random->chrono drop; RGCN - RGCN_NOOWN per protocol, paired.",
+    "P7_subgroup": "per protocol, test accounts with >= 1 labelled TRAINING neighbour (main edge set, undirected) vs none: Macro-F1 and human recall of RGCN, NOGRAPH, F13 XGB; RGCN - NOGRAPH within each subgroup (bootstrap within the subgroup).",
+    "P8_rolling": "per-fold Macro-F1 / human recall for RGCN; fold 4 - fold 1 with interval.",
+    "everything_else": "descriptive"
+  },
+
+  "decision_rules": {
+    "threshold": "0.03 Macro-F1. Anchor: the random->chrono drop of text-only F1 (classifier mean 0.0304, outputs/transfer_audit/r2_paired_overstatement.csv), which the paper treats as the comparatively stable group. Fixed before any GNN result.",
+    "graph_reference_also_degrades_chronologically": "lower 95% bound of D_RGCN > 0.03 AND lower bound of the human-recall drop > 0",
+    "graph_reference_is_robust": "upper 95% bound of D_RGCN < 0.03",
+    "inconclusive": "any other outcome",
+    "relative_to_F13XGB": "'degrades less than F13 XGB' if the upper bound of D_RGCN - D_F13XGB < 0; 'more' if the lower bound > 0; otherwise 'no resolvable difference'",
+    "rgcn_beats_F13XGB_on_a_protocol": "lower bound of RGCN - F13 XGB Macro-F1 > 0 (and 'worse' if upper bound < 0)",
+    "graph_helps": "lower bound of RGCN - NOGRAPH > 0 on that protocol",
+    "null_artefact_material": "DEGNULL_XGB Macro-F1 lower bound > 0.5 on a protocol, or RGCN - RGCN_NOOWN lower bound > 0",
+    "reporting": "whatever the outcome, it is reported; if the RGCN is robust or beats F13 XGB, the paper's claims are flagged for change, not smoothed."
+  },
+
+  "limitations_to_state": [
+    "Neighbour lists in the released files are capped at 10 per direction.",
+    "No support nodes: the graph is the labelled-only subgraph (median degree 1; 16,021 undirected pairs within the analysis set).",
+    "Not the published TwiBot-20 benchmark graph; numbers are not comparable to published BotRGCN results (e.g. 85.8 accuracy in the TwiBot-22 paper, on a different split and graph).",
+    "The subgraph is heterophilous (7,657 of 16,349 labelled pairs are bot-human).",
+    "Description embedding and part of the boolean properties are missing (see deviations)."
+  ],
+
+  "outputs": "outputs/gnn/ (predictions, metrics, logs); code under code/gnn/; leakage results in a new file outputs/repro/leakage_round2_gnn.json"
+}

@@ -1,0 +1,24 @@
+{
+  "written_utc": "2026-12-01T09:03:25.059032+00:00",
+  "design_addendum_sha256": "9f5d07ac72724343a0c04ff58d4e69660921b9de27a148cfcb77365441176390",
+  "parent_design_sha256": "30b2ee60e9f22a569e9263b615dd6deecb89e0665a4a75cd55fe435cd8069f7d",
+  "note": "longer-training official-test predictions written without labels; labels are requested once afterwards through data_io.official_test_labels",
+  "n_files": 15,
+  "files": {
+    "NOGRAPH__run0.npz": "28310f972f5ca159f749eec590b6cdd1121aefff4283ab310611f1fa04a93142",
+    "NOGRAPH__run1.npz": "2f86ecfcdb55774b5460cdf34a47e9da415e63af0e9ad1da80a39de6199fe855",
+    "NOGRAPH__run2.npz": "109050b37d74a366d0c4abf168c5ba30328277e0ee39553a1433b27670add28b",
+    "NOGRAPH__run3.npz": "9f389aeaa4c1086d0ca4ec7e6de77befabb60f04422779c233b36aeef5f3cd34",
+    "NOGRAPH__run4.npz": "58b7c70caf66a09bc6b8f0c1b4c65d03a3685ff205ca68e791cdb519ad121e7b",
+    "RGCN__run0.npz": "8c69b4d4cad102989d6da384ad532b7a5ca1497a02ce36ff5e242bbb604ab5fb",
+    "RGCN__run1.npz": "2a396e32866517195d30f2e0113155eb2216e7e4e9e7c323066a76db8142a6bd",
+    "RGCN__run2.npz": "7267fd7f87630b9cfa8c1c386b109f846d40c5388d185f34de14995e03a691c4",
+    "RGCN__run3.npz": "f4f7a3f19f9e1bdcaa9401226603105b4dcf7e30bbc4ae9da219b48837fc3e67",
+    "RGCN__run4.npz": "3957fe795f1cf63f3ddcdefa62f2cbf509e1726b89af8b972445f22a62571608",
+    "RGCN_NOOWN__run0.npz": "19c9a17b08fc1c86035f7592e63b11f170189b3109602d69626b5a7d54255a84",
+    "RGCN_NOOWN__run1.npz": "3b4633f430c73aff0a23a3d25dac2b868029a0590e376455ab7e6668e3fddfe1",
+    "RGCN_NOOWN__run2.npz": "8ad56f266bdbe1d321ff5d729e38e2ab77028fcca9e25498d11d0bc1091ccc33",
+    "RGCN_NOOWN__run3.npz": "a5b7f0ecb658eb40bc0f1442c311ff47a13cf406ad28e7881a4adba246a12d88",
+    "RGCN_NOOWN__run4.npz": "0531cdcf8f8c049d2e25de76bfb3c2561fe213e3844427eb39b12df4f5b438e3"
+  }
+}

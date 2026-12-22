@@ -1,0 +1,10 @@
+{
+  "selection_sha256": "e790e08d1e473f28208744225fec27213b47cbea97cf06fa8199c4102c12b3d6",
+  "bootstrap": {
+    "B": 2000,
+    "seed": 20261130,
+    "redrawn_1173": 0,
+    "redrawn_1183": 0
+  },
+  "evaluated_utc": "2026-11-30T17:05:10.262739+00:00"
+}

@@ -1,0 +1,4 @@
+model,fits,best_epoch_median,best_epoch_min,best_epoch_max,cap_bound_share
+NOGRAPH,50,192.5,83.0,199.0,0.76
+RGCN,50,190.5,98.0,199.0,0.78
+RGCN_NOOWN,50,184.0,85.0,199.0,0.7

@@ -1,0 +1,47 @@
+{
+  "users": "all",
+  "tag": "concat",
+  "root": "selection_regret",
+  "protocols": [
+    "e10_chrono_a",
+    "e10_chrono_b",
+    "e10_rolling_2_a",
+    "e10_rolling_2_b",
+    "e10_rolling_4_a",
+    "e10_rolling_4_b"
+  ],
+  "configs": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13"
+  ],
+  "clfs": [
+    "LR",
+    "SVM",
+    "RF",
+    "XGB",
+    "MLP"
+  ],
+  "runs": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "text": "concat_raw_space",
+  "ner": "totalall",
+  "age": "float",
+  "svm_dual": "auto",
+  "jobs": 8
+}

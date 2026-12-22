@@ -1,0 +1,13 @@
+{
+  "evaluated_utc": "2026-12-01T09:04:05.405778+00:00",
+  "n_test": 1173,
+  "n_bots": 634,
+  "bootstrap": {
+    "B": 2000,
+    "seed": 20261130,
+    "redrawn": 0
+  },
+  "freeze_written_utc": "2026-12-01T09:03:25.059032+00:00",
+  "labels_via": "data_io.official_test_labels",
+  "note": "one further guarded access for the longer-training sensitivity run; no choice is made on these results"
+}

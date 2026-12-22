@@ -1,0 +1,71 @@
+Frozen-design decision rules of the graph reference: outcomes (200-epoch)
+Design: outputs/gnn/design_frozen.json (SHA-256 30b2ee60e9f22a569e9263b615dd6deecb89e0665a4a75cd55fe435cd8069f7d,
+frozen 2026-12-01T07:16:48Z, before the first fit). Threshold 0.03 Macro-F1. Intervals: 95% user-level bootstrap.
+Protocols: random, chrono(logical), rolling folds 1-4, official (1,173 tweet-bearing test accounts).
+
+1. graph_reference_also_degrades_chronologically / graph_reference_is_robust / inconclusive
+   Rule: degrades if lower bound of D_RGCN > 0.03 and lower bound of human-recall drop > 0; robust if upper bound < 0.03.
+   Inputs: D_RGCN = 0.1097 [0.0889, 0.1290]; human-recall drop = 0.2673 [0.2304, 0.3012]
+   Outcome: graph_reference_also_degrades_chronologically
+
+2. relative_to_F13XGB
+   Rule: 'less' if upper bound of D_RGCN - D_F13XGB < 0; 'more' if lower bound > 0; otherwise no resolvable difference.
+   Inputs: D_RGCN - D_F13XGB = -0.0054 [-0.0204, +0.0095]
+   Outcome: no resolvable difference
+
+3. rgcn_beats_F13XGB_on_a_protocol (lower bound of RGCN - F13 XGB > 0; 'worse' if upper bound < 0)
+   random     +0.0047 [-0.0001, +0.0097] -> not met
+   chrono     +0.0101 [-0.0038, +0.0242] -> not met
+   rolling_1  +0.0025 [-0.0139, +0.0183] -> not met
+   rolling_2  -0.0085 [-0.0247, +0.0077] -> not met
+   rolling_3  -0.0055 [-0.0228, +0.0112] -> not met
+   rolling_4  +0.0380 [+0.0167, +0.0588] -> RGCN better
+   official   -0.0056 [-0.0196, +0.0088] -> not met
+
+4. graph_helps (lower bound of RGCN - NOGRAPH > 0)
+   random     -0.0006 [-0.0027, +0.0014] -> not met
+   chrono     -0.0019 [-0.0062, +0.0027] -> not met
+   rolling_1  -0.0012 [-0.0060, +0.0032] -> not met
+   rolling_2  +0.0011 [-0.0047, +0.0061] -> not met
+   rolling_3  -0.0029 [-0.0084, +0.0025] -> not met
+   rolling_4  +0.0003 [-0.0047, +0.0051] -> not met
+   official   -0.0039 [-0.0089, +0.0007] -> not met
+   Met on: no protocol
+
+5. null_artefact_material (DEGNULL_XGB Macro-F1 lower bound > 0.5 on a protocol, OR RGCN - RGCN_NOOWN lower bound > 0)
+   random     DEGNULL 0.5949 [0.5848, 0.6053] (>0.5: True); RGCN-NOOWN +0.0007 [-0.0012, +0.0026] (>0: False) -> material
+   chrono     DEGNULL 0.4680 [0.4488, 0.4870] (>0.5: False); RGCN-NOOWN +0.0018 [-0.0028, +0.0064] (>0: False) -> not material
+   rolling_1  DEGNULL 0.5218 [0.4925, 0.5502] (>0.5: False); RGCN-NOOWN -0.0048 [-0.0093, -0.0004] (>0: False) -> not material
+   rolling_2  DEGNULL 0.5772 [0.5478, 0.6082] (>0.5: True); RGCN-NOOWN +0.0007 [-0.0044, +0.0056] (>0: False) -> material
+   rolling_3  DEGNULL 0.4802 [0.4524, 0.5058] (>0.5: False); RGCN-NOOWN -0.0059 [-0.0115, -0.0004] (>0: False) -> not material
+   rolling_4  DEGNULL 0.4453 [0.4229, 0.4692] (>0.5: False); RGCN-NOOWN +0.0068 [+0.0024, +0.0116] (>0: True) -> material
+   official   DEGNULL 0.5642 [0.5340, 0.5929] (>0.5: True); RGCN-NOOWN -0.0015 [-0.0063, +0.0030] (>0: False) -> material
+   Material on: ['random', 'rolling_2', 'rolling_4', 'official']
+   Largest |RGCN - NOOWN|: 0.0068; intervals excluding zero (either sign) on: ['rolling_1', 'rolling_3', 'rolling_4']
+
+Interpreted comparisons P5 (RGCN - Yang-style baseline, Macro-F1, paired)
+   random     vs latest creation +0.0603 [+0.0533, +0.0671]; vs 2022-01-01 +0.0607 [+0.0536, +0.0677]
+   chrono     vs latest creation +0.2318 [+0.2113, +0.2545]; vs 2022-01-01 +0.2368 [+0.2154, +0.2598]
+   rolling_1  vs latest creation +0.0746 [+0.0524, +0.0986]; vs 2022-01-01 +0.0738 [+0.0518, +0.0972]
+   rolling_2  vs latest creation +0.0999 [+0.0723, +0.1268]; vs 2022-01-01 +0.1026 [+0.0753, +0.1301]
+   rolling_3  vs latest creation +0.1888 [+0.1594, +0.2229]; vs 2022-01-01 +0.1923 [+0.1627, +0.2255]
+   rolling_4  vs latest creation +0.2245 [+0.1912, +0.2555]; vs 2022-01-01 +0.2645 [+0.2326, +0.2932]
+   official   vs latest creation +0.0482 [+0.0284, +0.0690]; vs 2022-01-01 +0.0505 [+0.0305, +0.0710]
+
+Interpreted comparison P7 (test accounts with >= 1 labelled training neighbour vs none; Macro-F1; RGCN - NOGRAPH within subgroup)
+   random     ge1_train_neighbour  n=  1936.8 RGCN 0.8646 NOGRAPH 0.8648 F13_XGB 0.8603 RGCN-NOGRAPH -0.0001 [-0.0027, +0.0023]
+   random     no_train_neighbour   n=   413.2 RGCN 0.8669 NOGRAPH 0.8697 F13_XGB 0.8604 RGCN-NOGRAPH -0.0028 [-0.0075, +0.0019]
+   chrono     ge1_train_neighbour  n=  1734.0 RGCN 0.7344 NOGRAPH 0.7323 F13_XGB 0.7123 RGCN-NOGRAPH +0.0021 [-0.0035, +0.0080]
+   chrono     no_train_neighbour   n=   616.0 RGCN 0.7940 NOGRAPH 0.8035 F13_XGB 0.8055 RGCN-NOGRAPH -0.0096 [-0.0176, -0.0024]
+   rolling_1  ge1_train_neighbour  n=   793.0 RGCN 0.8274 NOGRAPH 0.8314 F13_XGB 0.8304 RGCN-NOGRAPH -0.0040 [-0.0104, +0.0019]
+   rolling_1  no_train_neighbour   n=   382.0 RGCN 0.8211 NOGRAPH 0.8169 F13_XGB 0.8081 RGCN-NOGRAPH +0.0041 [-0.0027, +0.0114]
+   rolling_2  ge1_train_neighbour  n=   815.0 RGCN 0.8081 NOGRAPH 0.8071 F13_XGB 0.8133 RGCN-NOGRAPH +0.0010 [-0.0055, +0.0076]
+   rolling_2  no_train_neighbour   n=   359.0 RGCN 0.8331 NOGRAPH 0.8320 F13_XGB 0.8500 RGCN-NOGRAPH +0.0011 [-0.0077, +0.0099]
+   rolling_3  ge1_train_neighbour  n=   861.0 RGCN 0.7421 NOGRAPH 0.7436 F13_XGB 0.7430 RGCN-NOGRAPH -0.0015 [-0.0082, +0.0044]
+   rolling_3  no_train_neighbour   n=   314.0 RGCN 0.8125 NOGRAPH 0.8178 F13_XGB 0.8249 RGCN-NOGRAPH -0.0053 [-0.0154, +0.0049]
+   rolling_4  ge1_train_neighbour  n=   942.0 RGCN 0.7503 NOGRAPH 0.7496 F13_XGB 0.7108 RGCN-NOGRAPH +0.0006 [-0.0052, +0.0069]
+   rolling_4  no_train_neighbour   n=   233.0 RGCN 0.8213 NOGRAPH 0.8227 F13_XGB 0.7829 RGCN-NOGRAPH -0.0013 [-0.0103, +0.0061]
+   official   ge1_train_neighbour  n=   927.0 RGCN 0.8678 NOGRAPH 0.8723 F13_XGB 0.8701 RGCN-NOGRAPH -0.0045 [-0.0103, +0.0010]
+   official   no_train_neighbour   n=   246.0 RGCN 0.8326 NOGRAPH 0.8342 F13_XGB 0.8513 RGCN-NOGRAPH -0.0016 [-0.0095, +0.0047]
+
+P1-P4, P6 and P8 values: see the JSON file, the graph-reference table of the paper and supplementary files S38-S46.

@@ -1,0 +1,24 @@
+{
+  "users": "train_subset",
+  "tag": "text_space",
+  "root": "repro/probes",
+  "protocols": [
+    "chrono"
+  ],
+  "configs": [
+    "F1",
+    "F5"
+  ],
+  "clfs": [
+    "LR",
+    "SVM"
+  ],
+  "runs": [
+    0
+  ],
+  "text": "concat_space",
+  "ner": "total3",
+  "age": "float",
+  "svm_dual": "auto",
+  "jobs": 4
+}

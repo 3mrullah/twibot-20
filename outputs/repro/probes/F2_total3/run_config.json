@@ -1,0 +1,31 @@
+{
+  "users": "train_subset",
+  "tag": "F2_total3",
+  "root": "repro/probes",
+  "protocols": [
+    "random",
+    "chrono"
+  ],
+  "configs": [
+    "F2"
+  ],
+  "clfs": [
+    "LR",
+    "SVM",
+    "RF",
+    "XGB",
+    "MLP"
+  ],
+  "runs": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "text": "concat_raw_space",
+  "ner": "total3",
+  "age": "float",
+  "svm_dual": "auto",
+  "jobs": 8
+}

@@ -1,0 +1,18 @@
+{
+  "analysis_set_undirected_pairs": 16021,
+  "analysis_set_label_mixing": {
+    "human-human": 4418,
+    "bot-human": 7535,
+    "bot-bot": 4068
+  },
+  "analysis_set_bot_human_share": 0.47032020473129016,
+  "all_labelled_undirected_pairs": 16349,
+  "all_labelled_label_mixing": {
+    "human-human": 4611,
+    "bot-human": 7657,
+    "bot-bot": 4081
+  },
+  "all_labelled_bot_human_share": 0.4683466878708178,
+  "difference_pairs": 328,
+  "note": "the pairs counted among all 11,826 labelled accounts but not in the analysis set touch at least one of the 80 accounts without tweets (the analysis set excludes them)"
+}

@@ -1,0 +1,8 @@
+{
+  "n_fits": 105,
+  "n_parent_patience_exhausted_by_200": 34,
+  "n_identical_among_them": 34,
+  "max_abs_prob_diff_among_them": 0.0,
+  "n_changed_predictions_total": 60,
+  "note": "a fit whose 200-epoch run had exhausted the 30-epoch patience is expected to be identical (deterministic CPU training)"
+}

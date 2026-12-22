@@ -1,0 +1,12 @@
+{
+  "evaluated_utc": "2026-12-01T07:36:41.124449+00:00",
+  "n_test": 1173,
+  "n_bots": 634,
+  "bootstrap": {
+    "B": 2000,
+    "seed": 20261130,
+    "redrawn": 0
+  },
+  "freeze_written_utc": "2026-12-01T07:35:29.116000+00:00",
+  "labels_via": "data_io.official_test_labels"
+}

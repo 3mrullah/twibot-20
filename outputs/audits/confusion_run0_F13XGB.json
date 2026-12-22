@@ -1,0 +1,34 @@
+{
+  "random": {
+    "config": "F13",
+    "clf": "XGB",
+    "run": 0,
+    "tn": 799,
+    "fp": 238,
+    "fn": 71,
+    "tp": 1242,
+    "n_humans": 1037,
+    "n_bots": 1313,
+    "macro_f1": 0.8636658317454435,
+    "human_recall": 0.7704918032786885,
+    "bot_recall": 0.945925361766946,
+    "human_fpr_as_bot": 0.22950819672131148,
+    "human_recall_binomial_halfwidth_95": 0.025594685943332102
+  },
+  "chrono": {
+    "config": "F13",
+    "clf": "XGB",
+    "run": 0,
+    "tn": 399,
+    "fp": 365,
+    "fn": 97,
+    "tp": 1489,
+    "n_humans": 764,
+    "n_bots": 1586,
+    "macro_f1": 0.749515503875969,
+    "human_recall": 0.5222513089005235,
+    "bot_recall": 0.9388398486759143,
+    "human_fpr_as_bot": 0.47774869109947643,
+    "human_recall_binomial_halfwidth_95": 0.03542002909245111
+  }
+}

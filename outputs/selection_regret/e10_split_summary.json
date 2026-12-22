@@ -1,0 +1,77 @@
+{
+  "chrono_a": {
+    "fit_n": 8221,
+    "fit_bots": 4353,
+    "fit_humans": 3868,
+    "val_n": 1175,
+    "val_bots": 622,
+    "val_humans": 553,
+    "val_created_min": "2007-02-13 17:33:32+00:00",
+    "val_created_max": "2017-10-29 19:27:43+00:00",
+    "fit_created_max": "2017-11-02 20:19:00+00:00",
+    "tie_moved": 0
+  },
+  "chrono_b": {
+    "fit_n": 8221,
+    "fit_bots": 4138,
+    "fit_humans": 4083,
+    "val_n": 1175,
+    "val_bots": 837,
+    "val_humans": 338,
+    "val_created_min": "2015-12-13 23:41:56+00:00",
+    "val_created_max": "2017-11-02 20:19:00+00:00",
+    "fit_created_max": "2015-12-13 15:11:58+00:00",
+    "tie_moved": 0
+  },
+  "rolling_2_a": {
+    "fit_n": 7194,
+    "fit_bots": 3621,
+    "fit_humans": 3573,
+    "val_n": 1028,
+    "val_bots": 518,
+    "val_humans": 510,
+    "val_created_min": "2007-01-10 12:32:45+00:00",
+    "val_created_max": "2015-12-11 18:03:18+00:00",
+    "fit_created_max": "2015-12-13 23:41:56+00:00",
+    "tie_moved": 0
+  },
+  "rolling_2_b": {
+    "fit_n": 7194,
+    "fit_bots": 3470,
+    "fit_humans": 3724,
+    "val_n": 1028,
+    "val_bots": 669,
+    "val_humans": 359,
+    "val_created_min": "2014-05-14 14:41:45+00:00",
+    "val_created_max": "2015-12-13 23:41:56+00:00",
+    "fit_created_max": "2014-05-13 00:14:02+00:00",
+    "tie_moved": 0
+  },
+  "rolling_3": {
+    "identical_training_set_to": "chrono"
+  },
+  "rolling_4_a": {
+    "fit_n": 9249,
+    "fit_bots": 5065,
+    "fit_humans": 4184,
+    "val_n": 1322,
+    "val_bots": 724,
+    "val_humans": 598,
+    "val_created_min": "2007-01-22 17:04:43+00:00",
+    "val_created_max": "2019-08-30 04:18:50+00:00",
+    "fit_created_max": "2019-08-30 12:35:56+00:00",
+    "tie_moved": 0
+  },
+  "rolling_4_b": {
+    "fit_n": 9249,
+    "fit_bots": 4865,
+    "fit_humans": 4384,
+    "val_n": 1322,
+    "val_bots": 924,
+    "val_humans": 398,
+    "val_created_min": "2017-07-15 23:09:25+00:00",
+    "val_created_max": "2019-08-30 12:35:56+00:00",
+    "fit_created_max": "2017-07-15 20:57:25+00:00",
+    "tie_moved": 0
+  }
+}

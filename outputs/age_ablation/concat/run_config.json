@@ -1,0 +1,33 @@
+{
+  "users": "all",
+  "tag": "concat",
+  "root": "age_ablation",
+  "protocols": [
+    "rolling_1",
+    "rolling_2",
+    "rolling_3",
+    "rolling_4"
+  ],
+  "configs": [
+    "F16"
+  ],
+  "clfs": [
+    "LR",
+    "SVM",
+    "RF",
+    "XGB",
+    "MLP"
+  ],
+  "runs": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "text": "concat_raw_space",
+  "ner": "totalall",
+  "age": "float",
+  "svm_dual": "auto",
+  "jobs": 8
+}

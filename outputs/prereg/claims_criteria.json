@@ -1,0 +1,107 @@
+{
+  "title": "Pre-registered criteria for re-testing the claims of the previous version (C1-C8) and for the new experiments (E7, E8, E9, E10)",
+  "written": "2026-11-30, Stage 4, before any pooled (11,746-account), official-split, mean-pooled-fusion, age-ablation, transfer-audit or selection-regret result exists",
+  "frozen_by": "SHA-256 recorded in outputs/prereg/prereg_hashes.txt and in revision/round1/author_plan.md (Section 7)",
+  "applies_to": "the pooled analysis on all tweet-bearing labelled accounts (train+dev+test), concatenation/truncation text unless stated; evaluated by code/analysis/claims_check.py, output outputs/claims_check.json",
+  "labels": ["holds", "holds in weaker form", "does not hold"],
+  "definitions": {
+    "best_cell": "for a configuration and protocol, the classifier with the highest five-run mean Macro-F1 on that protocol's test set (test-selected maximum, descriptive, as in Table 6)",
+    "mean_over_classifiers": "for a configuration and protocol, the mean over the five classifiers of the five-run mean Macro-F1",
+    "drop": "random-protocol value minus chronological-protocol value (positive = worse chronologically)",
+    "human_recall": "recall of the human class (true humans predicted human / all test humans), five-run mean",
+    "bot_recall": "recall of the bot class, five-run mean",
+    "run_sd": "standard deviation over the five runs of the cell in question",
+    "rounding": "all comparisons are made on unrounded values; ties are exact equality after rounding to 4 decimals"
+  },
+  "claims": {
+    "C1": {
+      "statement": "The top group of configurations (F9, F11, F13) is the same under random and chronological evaluation.",
+      "metric": "set of the three configurations with the highest best_cell Macro-F1 per protocol; secondary: same with mean_over_classifiers",
+      "holds": "the top-3 sets are identical under best_cell",
+      "weaker": "the top-3 sets share exactly 2 configurations, OR they become identical when the 4th-ranked configuration of a protocol is within one run_sd (of the 3rd-ranked cell) of the 3rd-ranked one and is substituted",
+      "does_not_hold": "the top-3 sets share at most 1 configuration"
+    },
+    "C2": {
+      "statement": "Standalone Metadata (F3), Activity (F4) and Metadata-without-verification (F6) collapse chronologically, mainly through human recall.",
+      "metric": "for each of F3, F4, F6 (best_cell): (a) drop in Macro-F1 > drop in Macro-F1 of F1 Text-only (best_cell); (b) drop in human_recall > drop in bot_recall, both taken from the best_cell classifier of each protocol",
+      "holds": "(a) and (b) are true for all three configurations",
+      "weaker": "(a) and (b) are true for exactly two of the three configurations",
+      "does_not_hold": "(a) and (b) are jointly true for at most one configuration"
+    },
+    "C3": {
+      "statement": "Verification-only (F5) nearly matches Metadata under random splitting and loses coverage, not correctness, on newer accounts.",
+      "metric": "(a) random best_cell Macro-F1(F5) >= random best_cell Macro-F1(F3) - 0.02; (b) chronological coverage = share of test humans predicted human by F5 is less than half of the random coverage (run means), AND the precision of the human predictions of F5 in the chronological test set is >= 0.90",
+      "holds": "(a) and (b) both true",
+      "weaker": "exactly one of (a), (b) true",
+      "does_not_hold": "neither true"
+    },
+    "C4": {
+      "statement": "Rank agreement of the 13 configurations between random and chronological evaluation is moderate.",
+      "metric": "Spearman rho between the random and chronological orderings of the 13 best_cell Macro-F1 values (primary); per-classifier rho (5 values) reported as secondary",
+      "holds": "0.20 <= rho <= 0.70",
+      "weaker": "0.70 < rho <= 0.85, or 0.00 <= rho < 0.20",
+      "does_not_hold": "rho > 0.85 (orderings essentially agree) or rho < 0"
+    },
+    "C5": {
+      "statement": "No consistent effect of NER was detected.",
+      "metric": "chronological paired within-classifier deltas F8-F1 and F13-F11 for the five classifiers, each with a paired user-level bootstrap 95% interval (B=1000, design in headline_contrasts.json)",
+      "holds": "for both comparisons, either the five deltas have mixed signs or every interval contains 0",
+      "weaker": "this is true for exactly one of the two comparisons",
+      "does_not_hold": "for both comparisons at least 4 of the 5 classifiers have deltas of the same sign with intervals that exclude 0"
+    },
+    "C6": {
+      "statement": "The rolling-origin decline (F13) is confined to the late folds.",
+      "metric": "F13 best_cell Macro-F1 per rolling fold (folds 1-4)",
+      "holds": "max(fold3, fold4) < min(fold1, fold2)",
+      "weaker": "mean(fold3, fold4) < mean(fold1, fold2) but the strict condition fails",
+      "does_not_hold": "mean(fold3, fold4) >= mean(fold1, fold2)"
+    },
+    "C7": {
+      "statement": "Prevalence matching does not explain the human-class loss.",
+      "metric": "F13, per classifier: (a) chronological human_recall (identical before and after matching by construction) is at least 0.10 below the random-protocol human_recall of the same classifier; (b) matched chronological Macro-F1 (mean over 100 draws x 5 runs) is at least 0.05 below the random-protocol Macro-F1 of the same classifier",
+      "holds": "(a) and (b) true for all 5 classifiers",
+      "weaker": "(a) and (b) true for 3 or 4 classifiers",
+      "does_not_hold": "true for at most 2 classifiers"
+    },
+    "C8": {
+      "statement": "Shared retweets do not explain the chronological degradation.",
+      "metric": "F13, per classifier: Macro-F1 on the chronological test users without any exact-text overlap with training users minus Macro-F1 on all chronological test users (five-run means)",
+      "holds": "difference <= +0.01 for all 5 classifiers",
+      "weaker": "difference <= +0.01 for 3 or 4 classifiers",
+      "does_not_hold": "difference <= +0.01 for at most 2 classifiers"
+    }
+  },
+  "new_experiment_rules": {
+    "E7_meanpool_fusion": {
+      "question": "Do the paired fusion increments persist when Text is the mean-pooled per-tweet representation?",
+      "comparisons": ["F9-F1", "F10-F1", "F11-F9", "F11-F10", "F8-F1", "F13-F11"],
+      "persists": "for F9-F1 under the chronological protocol: delta > 0 for at least 4 of 5 classifiers AND the paired bootstrap interval of at least 3 classifiers excludes 0",
+      "shrinks": "persists, but the median over classifiers of the mean-pooled delta is less than half of the median concat delta",
+      "vanishes": "otherwise",
+      "if_vanishes": "the paper states that Metadata adds little or nothing to mean-pooled text chronologically; the protocol finding (C2/C3) does not depend on the text representation and remains the central claim if C2/C3 hold"
+    },
+    "E8_age_ablation": {
+      "configurations": {"F14": "account age only (1)", "F15": "Metadata without age (5)", "F16": "Full without age (780)"},
+      "comparisons": ["F3-F15 (age within Metadata)", "F13-F16 (age within Full)", "F14 vs F5 (single-feature diagnostics)"],
+      "C2_reopened_if": "F15 (Metadata without age) does not satisfy C2 criteria (a) and (b) while F3 does; then the Metadata collapse is attributed (in part) to account age and the text says so",
+      "note": "age is removed as a feature, not as a latent variable; raw cumulative counts still carry age information"
+    },
+    "E9_transfer_audit": {
+      "scope": "random vs chronological, and random vs each rolling fold (folds 1-4, E2b); NOT the official test split (date-mixed)",
+      "statistics": "per-classifier Spearman rho and Kendall tau of the 13 configurations (5 values each), best_cell rho, top-3 and top-5 overlap, per-configuration drop with user-level bootstrap interval, overstatement = random standalone gain minus chronological standalone gain per feature group (gain = configuration minus F1 for groups added to Text; standalone value for single groups)",
+      "interpretation": "descriptive only; no significance language"
+    },
+    "E10_selection_regret": {
+      "pool": "the 65 concat cells (13 configurations x 5 classifiers)",
+      "validation_a": "a class-stratified random 1/8 of the chronological training users (seed 20261130), models fitted on the other 7/8",
+      "validation_b": "the newest 1/8 of the chronological training users by creation date, models fitted on the older 7/8",
+      "selection": "cell with the highest five-run mean validation Macro-F1; ties broken by the Table-12 tie-break rule",
+      "refit": "the selected cell is refitted on the full chronological training set and evaluated once on the chronological test set",
+      "regret": "test-oracle best Macro-F1 among the 65 cells minus the test Macro-F1 of the selected cell (points of Macro-F1)",
+      "replication": "the same procedure on rolling folds 2, 3 and 4 (fold-specific training set split into 7/8 + 1/8)",
+      "benefit_claimed_if": "regret_b < regret_a on the chronological split AND on at least 2 of the 3 rolling folds",
+      "if_null": "the paper states that chronological validation did not reduce selection regret in this data; the practical consequence is then stated only through E9 (ranking change and overstatement of profile groups by the random-split ablation)"
+    },
+    "E11_control": "official test users split at the pooled chronological cutoff date; reported only as a labelled control (official split is date-mixed), no claim, not in the headline of Table 13"
+  }
+}
