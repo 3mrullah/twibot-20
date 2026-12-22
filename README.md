@@ -35,8 +35,8 @@ all 11,746 tweet-bearing labelled accounts of TwiBot-20.
 ## Data
 
 **The dataset is not included.** TwiBot-20 is distributed by its authors
-([Feng et al., CIKM 2021](https://github.com/BunsenFeng/TwiBot-20)); please request it from them and place the
-labelled files here:
+([Feng et al., CIKM 2021](https://doi.org/10.1145/3459637.3482019)); please request it through
+[their repository](https://github.com/BunsenFeng/TwiBot-20) and place the labelled files here:
 
 ```
 data/train.json
@@ -147,8 +147,20 @@ If you use this code, please cite the paper; the journal reference will be added
 }
 ```
 
-Please also cite the dataset: S. Feng, H. Wan, N. Wang, J. Li, M. Luo, "TwiBot-20: A Comprehensive Twitter Bot
-Detection Benchmark", CIKM 2021.
+Please also cite the TwiBot-20 dataset ([doi:10.1145/3459637.3482019](https://doi.org/10.1145/3459637.3482019)):
+
+```bibtex
+@inproceedings{feng2021twibot20,
+  author    = {Feng, Shangbin and Wan, Herun and Wang, Ningnan and Li, Jundong and Luo, Minnan},
+  title     = {{TwiBot-20}: A Comprehensive {Twitter} Bot Detection Benchmark},
+  booktitle = {Proceedings of the 30th ACM International Conference on Information \& Knowledge Management},
+  series    = {CIKM '21},
+  pages     = {4485--4494},
+  year      = {2021},
+  publisher = {ACM},
+  doi       = {10.1145/3459637.3482019}
+}
+```
 
 ## License
 
