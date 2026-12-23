@@ -133,14 +133,24 @@ numbers and experiment codes (E1–E13) of the analysis plan, which differ from 
 
 ## Citation
 
-If you use this code, please cite the paper; the journal reference will be added on publication.
+If you use this code, please cite the paper:
+
+> Esraa Ahmed Ferwana, Emrullah Sonuç, "Early feature fusion and feature-group ablation for bot detection under
+> account-creation-cohort shift on TwiBot-20", *Engineering Science and Technology, an International Journal*,
+> vol. 86, 102638, 2027. [doi:10.1016/j.jestch.2026.102638](https://doi.org/10.1016/j.jestch.2026.102638)
 
 ```bibtex
-@unpublished{ferwana_sonuc_twibot20,
-  author = {Ferwana, Esraa Ahmed and Sonu{\c{c}}, Emrullah},
-  title  = {Early Feature Fusion and Feature-Group Ablation for Bot Detection under
-            Account-Creation-Cohort Shift on {TwiBot-20}},
-  note   = {Accepted for publication}
+@article{ferwana2027early,
+  author  = {Ferwana, Esraa Ahmed and Sonu{\c{c}}, Emrullah},
+  title   = {Early feature fusion and feature-group ablation for bot detection under
+             account-creation-cohort shift on {TwiBot-20}},
+  journal = {Engineering Science and Technology, an International Journal},
+  volume  = {86},
+  pages   = {102638},
+  year    = {2027},
+  issn    = {2215-0986},
+  doi     = {10.1016/j.jestch.2026.102638},
+  url     = {https://www.sciencedirect.com/science/article/pii/S2215098626003642}
 }
 ```
 
